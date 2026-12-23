@@ -1,0 +1,8 @@
+S2b8_1 alone  874630 874630 same
+S1b11_3 rawbest  7453 7453 same
+U1b2_5 reuse U1b2 12839 12839 same
+S2b5_4 alone  120663 120663 same
+U2b12_5 rawbest  -1 -1 same
+U2b18_5 alone  50125 50125 same
+U1b13_5 rawbest  573563 573563 same
+40 of 40 identical

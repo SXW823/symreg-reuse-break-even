@@ -1,0 +1,84 @@
+24 complete blocks of 24, 96 families, 288 test laws, 1194 runs
+
+PRIMARY, construction cost shared by the 3 test laws; exact sign flips within blocks
+  1. (own-rawbest): shared minus not shared      +40.0 [ +28.1, +51.8] p=0.0000 blocks +/-/0 24/0/0  two-sample p=0.0000
+  2. shared: (own-self): 2 variables minus 1     -24.8 [ -42.5,  -7.1] p=0.0099 blocks +/-/0 5/18/1  two-sample p=0.0131
+  Holm: smaller p -> 0.0 , larger p -> 0.0099 (test 1 is the smaller)
+
+DECLARED SECONDARY: the same two contrasts with the construction cost ignored
+  1. cost ignored                                +34.2 [ +26.8, +41.6] p=0.0000 blocks +/-/0 24/0/0
+  2. cost ignored                                +34.1 [ +21.9, +46.3] p=0.0000 blocks +/-/0 21/2/1
+
+BY CELL: own minus control, cost/3 | cost ignored
+  S1 own vs raw + C/3                            +40.7 [ +29.1, +52.2] p=0.0000 blocks +/-/0 22/1/1
+  S1 own vs rawbest + C/3                        +34.9 [ +23.6, +46.2] p=0.0000 blocks +/-/0 22/0/2
+  S1 own vs E2 + C/3                             +50.0 [ +40.3, +59.7] p=0.0000 blocks +/-/0 24/0/0
+  S1 own vs self + C/3                           -31.0 [ -38.4, -23.5] p=0.0000 blocks +/-/0 0/24/0
+  S1 own vs raw, cost ignored                    +54.4 [ +45.4, +63.4] p=0.0000 blocks +/-/0 24/0/0
+  S1 own vs rawbest, cost ignored                +52.6 [ +44.6, +60.6] p=0.0000 blocks +/-/0 24/0/0
+  S1 own vs E2, cost ignored                     +57.7 [ +48.9, +66.6] p=0.0000 blocks +/-/0 24/0/0
+  S1 own vs self, cost ignored                   -31.0 [ -38.4, -23.5] p=0.0000 blocks +/-/0 0/24/0
+  S2 own vs raw + C/3                             -8.9 [ -21.3,  +3.5] p=0.1586 blocks +/-/0 5/18/1
+  S2 own vs rawbest + C/3                         -6.7 [ -22.7,  +9.2] p=0.4018 blocks +/-/0 6/18/0
+  S2 own vs E2 + C/3                              +2.8 [ -12.0, +17.6] p=0.7210 blocks +/-/0 10/14/0
+  S2 own vs self + C/3                           -55.8 [ -74.0, -37.5] p=0.0000 blocks +/-/0 3/20/1
+  S2 own vs raw, cost ignored                    +13.5 [  +3.1, +23.9] p=0.0127 blocks +/-/0 9/2/13
+  S2 own vs rawbest, cost ignored                +14.1 [  +2.1, +26.1] p=0.0236 blocks +/-/0 15/6/3
+  S2 own vs E2, cost ignored                     +18.5 [  +6.6, +30.3] p=0.0020 blocks +/-/0 10/2/12
+  S2 own vs self, cost ignored                    +3.2 [  -8.3, +14.6] p=0.5966 blocks +/-/0 9/10/5
+  U1 own vs raw + C/3                            -29.2 [ -38.9, -19.5] p=0.0000 blocks +/-/0 1/20/3
+  U1 own vs rawbest + C/3                        -26.8 [ -34.6, -18.9] p=0.0000 blocks +/-/0 0/22/2
+  U1 own vs E2 + C/3                             -22.2 [ -31.3, -13.2] p=0.0000 blocks +/-/0 0/19/5
+  U1 own vs self + C/3                           -83.9 [ -89.3, -78.6] p=0.0000 blocks +/-/0 0/24/0
+  U1 own vs raw, cost ignored                     -3.2 [  -6.5,  +0.2] p=0.0742 blocks +/-/0 3/9/12
+  U1 own vs rawbest, cost ignored                 -1.8 [  -4.4,  +0.9] p=0.2286 blocks +/-/0 6/12/6
+  U1 own vs E2, cost ignored                      -2.0 [  -5.4,  +1.4] p=0.3008 blocks +/-/0 5/7/12
+  U1 own vs self, cost ignored                   -83.9 [ -89.3, -78.6] p=0.0000 blocks +/-/0 0/24/0
+  U2 own vs raw + C/3                            -23.6 [ -31.6, -15.6] p=0.0000 blocks +/-/0 0/21/3
+  U2 own vs rawbest + C/3                        -25.0 [ -33.5, -16.5] p=0.0000 blocks +/-/0 2/21/1
+  U2 own vs E2 + C/3                             -20.0 [ -28.2, -11.9] p=0.0000 blocks +/-/0 0/18/6
+  U2 own vs self + C/3                           -78.6 [ -86.3, -70.9] p=0.0000 blocks +/-/0 0/24/0
+  U2 own vs raw, cost ignored                     -1.8 [  -4.7,  +1.2] p=0.5000 blocks +/-/0 0/2/22
+  U2 own vs rawbest, cost ignored                 -0.0 [  -4.4,  +4.4] p=1.0000 blocks +/-/0 8/8/8
+  U2 own vs E2, cost ignored                      +0.0 [  +0.0,  +0.0] p=1.0000 blocks +/-/0 0/0/24
+  U2 own vs self, cost ignored                   -11.3 [ -18.8,  -3.8] p=0.0065 blocks +/-/0 4/18/2
+
+HOW MANY LAWS MUST SHARE THE COST: own minus control + C/m
+  S1 vs rawbest  m=3: +34.9 m=6: +41.3 m=12: +44.8 m=24: +48.6 m=48: +49.8 m=96: +50.8 m=inf: +52.6
+  S1 vs self     m=3: -31.0 m=6: -31.0 m=12: -31.0 m=24: -31.0 m=48: -31.0 m=96: -31.0 m=inf: -31.0
+  S2 vs rawbest  m=3: -6.7 m=6: -1.6 m=12: +1.8 m=24: +6.2 m=48: +10.1 m=96: +12.1 m=inf: +14.1
+  S2 vs self     m=3: -55.8 m=6: -39.1 m=12: -20.4 m=24: -9.3 m=48: -3.0 m=96: +0.6 m=inf: +3.2
+
+CONSTRUCTION
+  S1 families with a variable 24/24, training laws solved 2.7/3, cost mean 394155 median 426650
+  S2 families with a variable 12/24, training laws solved 1.5/3, cost mean 777775 median 914450
+  U1 families with a variable 15/24, training laws solved 1.3/3, cost mean 680778 median 553348
+  U2 families with a variable 4/24, training laws solved 1.5/3, cost mean 931154 median 962852
+
+SUCCESS BY TARGET BUDGET (no cost added)
+                  0.5k      1k      2k      4k      8k     16k     32k     64k    128k    256k
+  S1 raw          0.00    0.00    0.00    0.00    0.04    0.10    0.12    0.18    0.26    0.32
+  S1 rawbest      0.00    0.00    0.00    0.00    0.03    0.08    0.11    0.18    0.35    0.40
+  S1 E2           0.00    0.00    0.00    0.01    0.03    0.10    0.12    0.14    0.17    0.22
+  S1 self         0.00    0.29    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  S1 own          0.01    0.10    0.25    0.35    0.46    0.57    0.71    0.85    0.93    0.97
+  S2 raw          0.00    0.00    0.00    0.00    0.07    0.08    0.11    0.19    0.24    0.38
+  S2 rawbest      0.00    0.00    0.00    0.00    0.03    0.07    0.14    0.22    0.26    0.31
+  S2 E2           0.00    0.00    0.00    0.00    0.06    0.06    0.10    0.14    0.17    0.21
+  S2 self         0.00    0.00    0.00    0.00    0.00    0.00    0.10    0.29    0.47    0.93
+  S2 own          0.00    0.01    0.03    0.07    0.18    0.22    0.26    0.36    0.42    0.50
+  U1 raw          0.00    0.00    0.00    0.01    0.04    0.07    0.14    0.21    0.31    0.47
+  U1 rawbest      0.00    0.00    0.00    0.00    0.06    0.08    0.12    0.18    0.29    0.42
+  U1 E2           0.00    0.00    0.00    0.00    0.06    0.08    0.15    0.21    0.28    0.39
+  U1 self         0.00    0.31    0.99    0.99    0.99    0.99    0.99    0.99    0.99    0.99
+  U1 own          0.00    0.00    0.00    0.01    0.06    0.06    0.10    0.15    0.26    0.39
+  U2 raw          0.00    0.00    0.00    0.01    0.07    0.11    0.12    0.15    0.26    0.35
+  U2 rawbest      0.00    0.00    0.00    0.01    0.03    0.07    0.14    0.15    0.24    0.32
+  U2 E2           0.00    0.00    0.00    0.01    0.06    0.10    0.11    0.14    0.24    0.31
+  U2 self         0.00    0.00    0.00    0.00    0.00    0.00    0.07    0.35    0.47    0.86
+  U2 own          0.00    0.00    0.00    0.01    0.06    0.10    0.11    0.14    0.24    0.31
+
+self: how solved {'S1': {'solver yes': 72}, 'S2': {'search yes': 2, 'enumeration yes': 68, 'enumeration no': 1, 'search no': 1}, 'U1': {'solver yes': 71, 'enumeration no': 1}, 'U2': {'enumeration yes': 69, 'enumeration no': 3}}
+median evaluations of self when solved {'S1': 1469, 'S2': 136185, 'U1': 1234, 'U2': 130472}
+median evaluations of own (families with a variable) when solved {'S1': 10056, 'S2': 14446, 'U1': 67672, 'U2': 0}
+accurate but not the law itself 1 of 712

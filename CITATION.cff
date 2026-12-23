@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "When does reusing constructed variables pay off in symbolic regression? Code and data"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Shixiang
+license: MIT
+date-released: 2026-12-23

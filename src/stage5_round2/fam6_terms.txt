@@ -1,0 +1,73 @@
+pendulum 4 
+   pendulum_1: v [1] | sin(q) [2] 
+   pendulum_2: v [1] | q [1] 
+   pendulum_3: v [1] | q [1] | (q*sq(q)) [4] 
+   pendulum_5: v [1] | (q*inv(sqrt((1.0+sq(q))))) [8]
+climate 5 
+   climate_1: T1 [1] | T2 [1] 
+   climate_2: T1 [1] | T2 [1] | sq(T1) [2] 
+   climate_3: T1 [1] | T2 [1] | exp(((neg(0.5)*inv(sq((1.0+sq(2.0)))))*T1)) [12] 
+   climate_4: T1 [1] | T2 [1] | (T1*sq(T1)) [4] 
+   climate_5: T1 [1] | T2 [1] | inv((sq((1.0+sq(2.0)))+(0.5*T1))) [10]
+rosenzweig 3 
+   rosenzweig_1: x [1] | sq(x) [2] | y [1] | (y*inv((2.0+x))) [6] 
+   rosenzweig_3: x [1] | sq(x) [2] | y [1] | (y*inv((sq(2.0)+sq(x)))) [8] 
+   rosenzweig_4: x [1] | sq(x) [2] | ((x*y)*inv(sqrt((sq(2.0)+sq(x))))) [11]
+sir 4 
+   sir_1: I [1] | (S*I) [3] 
+   sir_2: I [1] | S [1] | (S*inv(((1.0+sq(0.5))+I))) [9] 
+   sir_3: I [1] | (S*(S*I)) [5] 
+   sir_5: I [1] | ((S*I)*exp((neg(inv((1.0+sq(0.5))))*I))) [13]
+michaelis 5 
+   michaelis_1: inv((inv((1.0+sq(0.5)))+S)) [8] 
+   michaelis_2: inv((inv(sq((1.0+sq(0.5))))+sq(S))) [10] 
+   michaelis_3: (S*inv(((2.0+((0.5+2.0)*S))+(0.5*P)))) [14] 
+   michaelis_4: (S*exp(((0.5-inv((1.0+sq(0.5))))*S))) [12] 
+   michaelis_5: (S*inv((inv((1.0+sq(0.5)))+sqrt(S)))) [11]
+effect 4 
+   effect_1: A [1] | inv((inv((0.5+inv((1.0+2.0))))+E)) [10] 
+   effect_2: A [1] | inv((1.0+sq(((0.5+inv((1.0+2.0)))*E)))) [12] 
+   effect_4: A [1] | exp((neg((0.5+inv((1.0+2.0))))*E)) [10] 
+   effect_5: A [1] | (sin(E)*inv((inv((0.5+inv((1.0+2.0))))+E))) [13]
+laser 5 
+   laser_1: X [1] | Y [1] 
+   laser_2: Y [1] | (X*sq(X)) [4] 
+   laser_3: Y [1] | (X*inv(sqrt((1.0+sq(X))))) [8] 
+   laser_4: Y [1] | (X*exp(((inv((0.5+2.0))-0.5)*sq(X)))) [12] 
+   laser_5: X [1] | Y [1] | (X*sq(X)) [4]
+tunnel 5 
+   tunnel_1: V [1] | sq(V) [2] | (V*sq(V)) [4] 
+   tunnel_2: V [1] | inv(((1.0+sq(2.0))+sq(V))) [8] 
+   tunnel_3: V [1] | (sq(V)*exp(((inv((0.5+2.0))-0.5)*sq(V)))) [13] 
+   tunnel_4: V [1] | sin(V) [2] | (V*sq(V)) [4] 
+   tunnel_5: V [1] | inv(((1.0+sq((1.0+2.0)))+V)) [9]
+hindmarsh 4 
+   hindmarsh_1: y [1] | z [1] | sq(x) [2] | (x*sq(x)) [4] 
+   hindmarsh_2: y [1] | z [1] | inv(((1.0+sq(2.0))+sq(x))) [8] 
+   hindmarsh_3: y [1] | z [1] | sq(x) [2] | inv((1.0+sq(x))) [5] 
+   hindmarsh_5: y [1] | z [1] | sin(sq(x)) [3]
+goodwin 4 
+   goodwin_1: u [1] | (u*w) [3] 
+   goodwin_2: u [1] | (u*w) [3] | (u*sq(w)) [4] 
+   goodwin_3: u [1] | (u*inv(((1.0+sq(2.0))+w))) [9] 
+   goodwin_4: u [1] | (u*sqrt(w)) [4]
+sitnikov 1 
+   sitnikov_2: (z*inv((sq(0.5)+sq(z)))) [8]
+repressilator 5 
+   repressilator_1: p1 [1] | inv((1.0+sq(p3))) [5] 
+   repressilator_2: p1 [1] | inv((1.0+sq(sq(p3)))) [6] 
+   repressilator_3: p1 [1] | inv(((1.0+sq(p3))+p1)) [7] 
+   repressilator_4: p1 [1] | exp(neg(sq(p3))) [4] 
+   repressilator_5: p1 [1] | inv((1.0+sqrt(sq(p3)))) [6]
+dropped, cannot be written:
+   pendulum_4 shortest writing found needs a term of 15 nodes
+   rosenzweig_2 shortest writing found needs a term of 16 nodes
+   rosenzweig_5 shortest writing found needs a term of 15 nodes
+   sir_4 shortest writing found needs a term of 17 nodes
+   effect_3 shortest writing found needs a term of 17 nodes
+   hindmarsh_4 shortest writing found needs a term of 15 nodes
+   goodwin_5 needs log, which the grammar does not have
+   sitnikov_1 shortest writing found needs a term of 15 nodes
+   sitnikov_3 shortest writing found needs a term of 18 nodes
+   sitnikov_4 shortest writing found needs a term of 18 nodes
+   sitnikov_5 shortest writing found needs a term of 33 nodes

@@ -1,0 +1,138 @@
+library costs [ 931795  833330 1378932  877165 1089354] mean 1022115 | libraries with a variable {'chain': 5, 'central': 5, 'phase': 5}
+PRIMARY 4k-256k
+  H1 own vs best-tuned raw + share                           diff +0.259 [+0.184,+0.338] p=0.0000 better/worse/tie 28/3/5
+  H2 own vs E2 + share                                       diff +0.346 [+0.264,+0.432] p=0.0000 better/worse/tie 31/0/5
+  H3 own vs warm start                                       diff +0.142 [+0.093,+0.194] p=0.0000 better/worse/tie 25/3/8
+  H4 own vs short pairs + share                              diff +0.166 [+0.098,+0.236] p=0.0000 better/worse/tie 23/7/6
+  H5 own vs per-law screening + share                        diff +0.376 [+0.290,+0.465] p=0.0000 better/worse/tie 31/0/5
+   Holm-adjusted p {'H1': 0.0002, 'H2': 0.0002, 'H3': 0.0002, 'H4': 0.0002, 'H5': 0.0002}
+SECONDARY: round-1 metric 4k-64k
+  H1 own vs best-tuned raw + share                           diff +0.211 [+0.137,+0.293] p=0.0000 better/worse/tie 26/3/7
+  H2 own vs E2 + share                                       diff +0.293 [+0.208,+0.383] p=0.0000 better/worse/tie 29/0/7
+  H3 own vs warm start                                       diff +0.103 [+0.052,+0.161] p=0.0002 better/worse/tie 20/5/11
+  H4 own vs short pairs + share                              diff +0.112 [+0.052,+0.176] p=0.0011 better/worse/tie 21/7/8
+  H5 own vs per-law screening + share                        diff +0.371 [+0.273,+0.471] p=0.0000 better/worse/tie 29/0/7
+   Holm-adjusted p {'H1': 0.0002, 'H2': 0.0002, 'H3': 0.0004, 'H4': 0.0011, 'H5': 0.0002}
+SECONDARY
+  chain: H1 own vs best-tuned raw + share                    diff +0.400 [+0.245,+0.555] p=0.0019 better/worse/tie 10/0/2
+  central: H1 own vs best-tuned raw + share                  diff +0.271 [+0.176,+0.364] p=0.0016 better/worse/tie 10/0/2
+  phase: H1 own vs best-tuned raw + share                    diff +0.105 [+0.040,+0.179] p=0.0195 better/worse/tie 8/3/1
+  leave out chain: H1 own vs best-tuned raw + share          diff +0.188 [+0.121,+0.256] p=0.0000 better/worse/tie 18/3/3
+  leave out central: H1 own vs best-tuned raw + share        diff +0.252 [+0.154,+0.361] p=0.0001 better/worse/tie 18/3/3
+  leave out phase: H1 own vs best-tuned raw + share          diff +0.336 [+0.242,+0.432] p=0.0000 better/worse/tie 20/0/4
+  chain: H2 own vs E2 + share                                diff +0.513 [+0.341,+0.674] p=0.0019 better/worse/tie 10/0/2
+  central: H2 own vs E2 + share                              diff +0.271 [+0.176,+0.364] p=0.0016 better/worse/tie 10/0/2
+  phase: H2 own vs E2 + share                                diff +0.255 [+0.150,+0.369] p=0.0011 better/worse/tie 11/0/1
+  leave out chain: H2 own vs E2 + share                      diff +0.263 [+0.192,+0.336] p=0.0000 better/worse/tie 21/0/3
+  leave out central: H2 own vs E2 + share                    diff +0.384 [+0.273,+0.498] p=0.0000 better/worse/tie 21/0/3
+  leave out phase: H2 own vs E2 + share                      diff +0.392 [+0.284,+0.501] p=0.0000 better/worse/tie 20/0/4
+  chain: H3 own vs warm start                                diff +0.138 [+0.052,+0.233] p=0.0159 better/worse/tie 7/1/4
+  central: H3 own vs warm start                              diff +0.160 [+0.100,+0.221] p=0.0016 better/worse/tie 10/0/2
+  phase: H3 own vs warm start                                diff +0.129 [+0.033,+0.243] p=0.0313 better/worse/tie 8/2/2
+  leave out chain: H3 own vs warm start                      diff +0.144 [+0.086,+0.208] p=0.0000 better/worse/tie 18/2/4
+  leave out central: H3 own vs warm start                    diff +0.133 [+0.067,+0.208] p=0.0004 better/worse/tie 15/3/6
+  leave out phase: H3 own vs warm start                      diff +0.149 [+0.095,+0.204] p=0.0001 better/worse/tie 17/1/6
+  chain: H4 own vs short pairs + share                       diff +0.171 [+0.052,+0.295] p=0.0278 better/worse/tie 8/1/3
+  central: H4 own vs short pairs + share                     diff +0.271 [+0.176,+0.364] p=0.0016 better/worse/tie 10/0/2
+  phase: H4 own vs short pairs + share                       diff +0.055 [-0.038,+0.171] p=0.4370 better/worse/tie 5/6/1
+  leave out chain: H4 own vs short pairs + share             diff +0.163 [+0.081,+0.246] p=0.0008 better/worse/tie 15/6/3
+  leave out central: H4 own vs short pairs + share           diff +0.113 [+0.033,+0.196] p=0.0142 better/worse/tie 13/7/4
+  leave out phase: H4 own vs short pairs + share             diff +0.221 [+0.143,+0.300] p=0.0001 better/worse/tie 18/1/5
+  chain: H5 own vs per-law screening + share                 diff +0.490 [+0.324,+0.650] p=0.0019 better/worse/tie 10/0/2
+  central: H5 own vs per-law screening + share               diff +0.186 [+0.107,+0.264] p=0.0016 better/worse/tie 10/0/2
+  phase: H5 own vs per-law screening + share                 diff +0.452 [+0.310,+0.579] p=0.0011 better/worse/tie 11/0/1
+  leave out chain: H5 own vs per-law screening + share       diff +0.319 [+0.225,+0.413] p=0.0000 better/worse/tie 21/0/3
+  leave out central: H5 own vs per-law screening + share     diff +0.471 [+0.362,+0.575] p=0.0000 better/worse/tie 21/0/3
+  leave out phase: H5 own vs per-law screening + share       diff +0.338 [+0.232,+0.450] p=0.0000 better/worse/tie 20/0/4
+  own vs raw (default config) + share                        diff +0.283 [+0.198,+0.372] p=0.0000 better/worse/tie 28/3/5
+  own vs best-tuned raw, whole cost to each system           diff +0.090 [-0.002,+0.183] p=0.0704 better/worse/tie 16/13/7
+  own vs best-tuned raw, training free                       diff +0.330 [+0.256,+0.408] p=0.0000 better/worse/tie 31/0/5
+  own vs hand-designed                                       diff -0.184 [-0.268,-0.104] p=0.0001 better/worse/tie 6/22/8
+  E2 vs raw                                                  diff -0.052 [-0.081,-0.025] p=0.0004 better/worse/tie 5/13/18
+  warm vs best-tuned raw + share                             diff +0.117 [+0.057,+0.180] p=0.0006 better/worse/tie 19/3/14
+  ownwarm vs own                                             diff +0.022 [-0.013,+0.060] p=0.2704 better/worse/tie 16/12/8
+  ownwarm vs warm                                            diff +0.164 [+0.118,+0.213] p=0.0000 better/worse/tie 26/0/10
+
+mean success by budget
+budget               1k     2k     4k     8k    16k    32k    64k   128k   256k
+raw      all       0.00   0.00   0.02   0.05   0.11   0.16   0.21   0.28   0.31
+raw      chain     0.00   0.00   0.00   0.02   0.05   0.12   0.15   0.25   0.25
+raw      central   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+raw      phase     0.00   0.00   0.05   0.13   0.28   0.37   0.47   0.60   0.67
+rawbest  all       0.00   0.00   0.02   0.07   0.09   0.15   0.23   0.29   0.34
+rawbest  chain     0.00   0.00   0.00   0.02   0.03   0.08   0.23   0.30   0.35
+rawbest  central   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+rawbest  phase     0.00   0.00   0.05   0.20   0.25   0.37   0.47   0.58   0.67
+own      all       0.02   0.11   0.21   0.33   0.44   0.52   0.59   0.66   0.75
+own      chain     0.03   0.10   0.30   0.50   0.60   0.70   0.73   0.77   0.78
+own      central   0.00   0.00   0.02   0.02   0.12   0.22   0.35   0.50   0.68
+own      phase     0.03   0.23   0.32   0.48   0.60   0.65   0.70   0.72   0.78
+warm     all       0.06   0.11   0.17   0.27   0.35   0.38   0.41   0.46   0.48
+warm     chain     0.08   0.17   0.22   0.40   0.48   0.53   0.55   0.60   0.63
+warm     central   0.00   0.02   0.05   0.10   0.12   0.12   0.13   0.13   0.13
+warm     phase     0.10   0.13   0.25   0.32   0.45   0.50   0.53   0.63   0.67
+ownwarm  all       0.09   0.17   0.29   0.36   0.43   0.53   0.59   0.70   0.76
+ownwarm  chain     0.18   0.30   0.47   0.52   0.60   0.65   0.72   0.75   0.78
+ownwarm  central   0.00   0.02   0.05   0.08   0.17   0.28   0.38   0.57   0.65
+ownwarm  phase     0.10   0.18   0.37   0.47   0.52   0.67   0.68   0.78   0.85
+short    all       0.01   0.04   0.09   0.16   0.22   0.28   0.33   0.37   0.41
+short    chain     0.00   0.00   0.07   0.15   0.22   0.40   0.45   0.50   0.55
+short    central   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+short    phase     0.02   0.12   0.20   0.32   0.43   0.43   0.53   0.62   0.68
+screen   all       0.00   0.00   0.00   0.00   0.00   0.00   0.06   0.17   0.36
+screen   chain     0.00   0.00   0.00   0.00   0.00   0.00   0.13   0.22   0.25
+screen   central   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.37
+screen   phase     0.00   0.00   0.00   0.00   0.00   0.00   0.03   0.30   0.47
+E2       all       0.00   0.00   0.01   0.02   0.06   0.10   0.15   0.19   0.24
+E2       chain     0.00   0.00   0.01   0.01   0.03   0.05   0.11   0.14   0.21
+E2       central   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00
+E2       phase     0.00   0.00   0.02   0.06   0.15   0.24   0.34   0.43   0.50
+hand     all       0.04   0.17   0.37   0.58   0.67   0.76   0.79   0.82   0.82
+hand     chain     0.05   0.15   0.35   0.53   0.67   0.73   0.77   0.77   0.77
+hand     central   0.05   0.10   0.30   0.67   0.77   0.87   0.88   0.92   0.92
+hand     phase     0.02   0.25   0.45   0.55   0.58   0.67   0.72   0.77   0.77
+
+per system: median evaluations to recovery (inf = fewer than half recovered)
+                    raw  rawbest      own     warm    short       E2     hand
+ce00                inf      inf    22205      inf      inf      inf     5061
+ce01                inf      inf    59698      inf      inf      inf     6030
+ce02                inf      inf    52177      inf      inf      inf     4899
+ce03                inf      inf   160740      inf      inf      inf     7322
+ce04                inf      inf      inf      inf      inf      inf      inf
+ce05                inf      inf    65966      inf      inf      inf     1796
+ce06                inf      inf   107197      inf      inf      inf     5037
+ce07                inf      inf   155325      inf      inf      inf     3026
+ce08                inf      inf      inf      inf      inf      inf     8345
+ce09                inf      inf    30554      inf      inf      inf     5142
+ce10                inf      inf   221448      inf      inf      inf     8167
+ce11                inf      inf      inf      inf      inf      inf    13242
+ch00                inf      inf    29906      inf      inf      inf    15138
+ch01             108459    60725     1902     1061     5998   225608     2646
+ch02              27511    37040     1536      909     4721    62625     1154
+ch03                inf   602277     2895     8443    26130   172621     4146
+ch04                inf   188051     3145     5829    27005      inf     3600
+ch05                inf      inf   139576      inf      inf      inf      inf
+ch06                inf      inf    13439    16012   216107      inf     8682
+ch07                inf      inf      inf      inf      inf      inf      inf
+ch08                inf      inf      inf      inf      inf      inf      inf
+ch09                inf      inf    17911   104099   296116      inf     8801
+ch10              72816    34402     6645     5262    17419   191258     6541
+ch11                inf   289927     4398     5349    30518      inf     2411
+ph00                inf      inf      inf      inf      inf      inf      inf
+ph01              12492    22016     1425     2763     3085    66539     1650
+ph02               9199    37669     2417     8499     5206    27403     3485
+ph03              91108    33128     8259    13300     9502   111077     2699
+ph04              10817     4655     1451      798     1928     8789     2201
+ph05                inf    83944    42190   278279    40984      inf    42477
+ph06                inf      inf      inf      inf      inf      inf      inf
+ph07              81727   148542     2716    99026      inf      inf     2191
+ph08             118482    49010    46130    15045   104450   298780    18995
+ph09                inf      inf      inf      inf      inf      inf      inf
+ph10             126439    78014    12874    25220    46288   135850     4058
+ph11               9658     6823     1862     2391     6138    17844     1282
+break-even all: saved per system 94965, training 1022115 -> 10.8 systems
+break-even chain: saved per system 122247, training 234038 -> 1.9 systems
+break-even phase: saved per system 44012, training 185220 -> 4.2 systems
+break-even central: saved per system 118634, training 602857 -> 5.1 systems
+screen control: {'chain': (29039, 0.0), 'central': (136950, 0.8), 'phase': (58026, 0.0)} (mean cost, share accepted)
+runs 2340 hits failing the wide check 0 invalid share by arm {'raw': 0.18, 'own': 0.163, 'warm': 0.171, 'short': 0.145, 'E2_': 0.181, 'hand': 0.164} evals per cpu-second {'raw': 66620, 'own': 73317, 'warm': 74221, 'short': 70856, 'E2_': 75525, 'hand': 73752}

@@ -1,0 +1,131 @@
+complete permutations [0, 1]; 11 families, 48 laws, 236 instances, 1709 runs
+
+CONSTRUCTION: cost, splits with a variable, laws solved per split
+  pendulum       new     7778 7/8 1.5/2 | old   174144 1/8 1.5/2 | {'sin(q)': 4, 'sq(q)': 4, '(q*sq(q))': 3, '(sq(q)*q)': 1}
+  climate        new     1863 9/10 1.9/2 | old     5539 6/10 2.0/2 | {'sq(T1)': 9, '(T1*sq(T1))': 8, 'sq(sq(T1))': 6, 'sqrt(T1)': 1, '(sq(T1)*T1)': 1}
+  rosenzweig     new    16722 6/6 1.3/2 | old   722830 0/6 0.2/2 | {'sq((2.0+x))': 4, '(y*inv((2.0+x)))': 4, '((2.0+sq(x))+2.0)': 4, '(y*inv(((2.0+sq(x))+2.0)))': 2, 'inv(((2.0+sq(x))+2.0))': 2, 'inv((2.0+x))': 2}
+  sir            new    11580 7/8 1.2/2 | old    45965 5/8 1.9/2 | {'(I*sq(S))': 4, 'sq(S)': 4, '(S*I)': 3, '(I*S)': 3, '(S*sq(I))': 2, '(S*sq(sq(I)))': 1}
+  michaelis      new    30066 0/10 0.0/2 | old   526240 5/10 0.5/2 | {}
+  effect         new    30035 0/8 0.0/2 | old   834164 0/8 0.0/2 | {}
+  laser          new    14010 6/10 1.1/2 | old   141487 6/10 1.6/2 | {'sq(X)': 6, '(X*sq(X))': 5, '(sq(X)*X)': 1}
+  tunnel         new    18976 8/10 0.8/2 | old   329866 7/10 0.8/2 | {'sq(V)': 8, '(V*sq(V))': 4, 'sin((V-1.0))': 2, 'cos((V-1.0))': 2, 'sin((V-0.5))': 1, 'cos((V-0.5))': 1}
+  hindmarsh      new    15367 7/8 1.0/2 | old   361819 3/8 1.1/2 | {'sq(x)': 7, '(x*sq(x))': 4, 'sin(sq(x))': 4}
+  goodwin        new     7769 8/8 1.5/2 | old   200925 3/8 1.5/2 | {'(u*sqrt(w))': 4, '(w*u)': 3, '(u*sqrt(sq(w)))': 3, '(u*sq(w))': 2, 'sqrt(w)': 2, '(u*w)': 1}
+  repressilator  new    23326 10/10 1.6/2 | old   420084 2/10 1.1/2 | {'inv((1.0+p3))': 4, 'exp((0.5-sq(p3)))': 4, '(0.5-sq(p3))': 4, 'inv((1.0+sq(p3)))': 4, '(1.0+sq(p3))': 4, 'inv((1.0+sq(sq(p3))))': 4}
+
+PRIMARY: new construction, cost shared by the laws really tested in each split
+  own2 vs raw                      -0.1 [  -1.9,  +1.7] p=0.9375 families +/-/0 4/4/3 leave-one-out -0.6..+0.4 | laws +0.1 p=0.9733 7/10/31
+  own2 vs rawbest                  +0.5 [  -2.7,  +3.8] p=0.8223 families +/-/0 5/5/1 leave-one-out -0.7..+1.1 | laws +0.3 p=0.8453 10/8/30
+  own2 vs E2                       +3.8 [  +0.2,  +7.3] p=0.0156 families +/-/0 7/1/3 leave-one-out +2.5..+4.2 | laws +4.0 p=0.0020 16/6/26
+ second step (a claim needs the primary test to pass; differences are always reported)
+  own2 vs warm2                    -3.3 [ -10.7,  +4.0] p=0.3438 families +/-/0 2/4/5 leave-one-out -5.0..-1.1 | laws -3.0 p=0.2480 5/8/35
+  own2 vs short                    +4.3 [  -3.1, +11.7] p=0.2549 families +/-/0 8/3/0 leave-one-out +1.9..+5.7 | laws +4.8 p=0.0344 17/4/27
+  own2 vs self                     -8.9 [ -22.8,  +5.0] p=0.1719 families +/-/0 2/6/3 leave-one-out -10.3..-3.4 | laws -7.4 p=0.0496 5/11/32
+  DECISION primary p = 1.0000 not passed | gated p = 1.0000 not passed
+
+SECONDARY
+ old (round 1) construction on the same families
+  own1 vs raw                      -7.1 [ -13.5,  -0.6] p=0.0059 families +/-/0 1/9/1 leave-one-out -7.8..-4.9 | laws -6.6 p=0.0048 4/16/28
+  own1 vs rawbest                  -7.4 [ -14.1,  -0.7] p=0.0234 families +/-/0 1/9/1 leave-one-out -8.7..-5.3 | laws -7.0 p=0.0021 4/16/28
+  own2 vs own1, costs ignored      +0.7 [  -1.5,  +3.0] p=0.5391 families +/-/0 5/3/3 leave-one-out -0.0..+1.3 | laws +0.9 p=0.4678 10/8/30
+ cost of the new construction ignored
+  own2 vs raw                      +1.4 [  -1.4,  +4.2] p=0.3281 families +/-/0 5/3/3 leave-one-out +0.4..+1.9 | laws +1.5 p=0.2986 8/7/33
+  own2 vs rawbest                  +1.9 [  -1.9,  +5.7] p=0.3574 families +/-/0 7/3/1 leave-one-out +0.3..+2.5 | laws +1.7 p=0.2671 13/6/29
+  own2 vs E2                       +5.3 [  +0.8,  +9.7] p=0.0039 families +/-/0 9/0/2 leave-one-out +3.9..+5.8 | laws +5.5 p=0.0001 19/4/25
+  own2 vs warm2                    -3.3 [ -10.7,  +4.0] p=0.3438 families +/-/0 2/4/5 leave-one-out -5.0..-1.1 | laws -3.0 p=0.2480 5/8/35
+  own2 vs short                    +5.8 [  -1.3, +12.9] p=0.0957 families +/-/0 8/3/0 leave-one-out +3.5..+6.9 | laws +6.3 p=0.0031 18/4/26
+  own2 vs self                     -7.4 [ -19.2,  +4.4] p=0.1875 families +/-/0 3/6/2 leave-one-out -8.7..-2.7 | laws -6.1 p=0.0737 6/11/31
+ cost shared by 12 laws / borne by one law
+  own2 vs rawbest + cost/12        +1.7 [  -2.2,  +5.6] p=0.4609 families +/-/0 6/4/1 leave-one-out +0.1..+2.3 | laws +1.5 p=0.3499 13/6/29
+  own2 vs rawbest + cost           -0.6 [  -4.6,  +3.4] p=0.7695 families +/-/0 4/5/2 leave-one-out -1.9..+0.3 | laws -1.0 p=0.6227 7/8/33
+ budgets 0.5k-256k
+  own2 vs raw                      -1.6 [  -3.4,  +0.3] p=0.0977 families +/-/0 1/8/2 leave-one-out -2.2..-1.2 | laws -1.4 p=0.2816 7/18/23
+  own2 vs rawbest                  -0.9 [  -4.0,  +2.1] p=0.5137 families +/-/0 4/7/0 leave-one-out -1.7..-0.3 | laws -1.0 p=0.4662 10/16/22
+  own2 vs E2                       +2.5 [  -1.5,  +6.6] p=0.2324 families +/-/0 5/5/1 leave-one-out +1.3..+3.2 | laws +2.8 p=0.0401 15/11/22
+  own2 vs warm2                    -2.5 [  -8.6,  +3.6] p=0.3438 families +/-/0 2/5/4 leave-one-out -4.0..-0.8 | laws -2.2 p=0.3071 10/12/26
+  own2 vs short                    +3.6 [  -2.6,  +9.9] p=0.2383 families +/-/0 6/5/0 leave-one-out +1.8..+4.7 | laws +4.1 p=0.0357 16/8/24
+  own2 vs self                    -11.4 [ -24.4,  +1.6] p=0.0078 families +/-/0 2/8/1 leave-one-out -12.7..-6.0 | laws -9.7 p=0.0039 5/21/22
+ other arms
+  self vs rawbest                  +9.3 [  -3.2, +21.7] p=0.1191 families +/-/0 7/3/1 leave-one-out +4.5..+10.7 | laws +7.8 p=0.0160 14/6/28
+  warm2 vs rawbest + cost          +3.9 [  -2.9, +10.7] p=0.3086 families +/-/0 6/3/2 leave-one-out +1.4..+4.8 | laws +3.3 p=0.1368 11/8/29
+  E2 vs raw                        -3.9 [  -6.8,  -0.9] p=0.0078 families +/-/0 1/8/2 leave-one-out -4.3..-2.9 | laws -3.9 p=0.0044 5/17/26
+
+BY FAMILY (points)
+  family              raw  rawbest       E2    warm2    short     self     own1
+  pendulum           -0.9     -0.9     +0.0     +0.0     +0.9     -0.9     +0.0
+  climate            +1.9     +2.4    +10.2     +1.4     +8.1     +5.2     +2.4
+  rosenzweig         -4.8     +2.4     +2.4    -26.2     -9.5    -64.3     -2.4
+  sir                -3.6     +0.9     +2.7     -3.6     -6.2     -6.3     -5.4
+  michaelis          -0.5     -5.2     -0.5     +0.0     -3.3     +0.0     -0.5
+  effect             +0.0     -3.6     +0.0     +0.0     +1.8     +1.8     +0.0
+  laser              +1.0     -0.5     +0.0     -1.0     +3.8     -1.4     +1.9
+  tunnel             +0.5     +0.5     +1.2     +0.0     +2.4     +0.0     +1.0
+  hindmarsh          +5.4    +13.4     +7.6    +13.4    +28.6     -1.8     +8.0
+  goodwin            +0.0     +0.0     +1.8     +0.0     +1.8     +0.0     +0.0
+  repressilator      +0.0     -3.3    +16.0    -21.0    +19.0    -30.5     +2.9
+
+MEAN SUCCESS BY BUDGET (target-law budget only)
+  arm          0.5k      1k      2k      4k      8k     16k     32k     64k    128k    256k
+  raw          0.19    0.23    0.31    0.36    0.39    0.43    0.45    0.50    0.52    0.54
+  rawbest      0.17    0.21    0.28    0.36    0.41    0.43    0.44    0.50    0.53    0.55
+  own2         0.24    0.31    0.37    0.39    0.43    0.46    0.47    0.50    0.52    0.56
+  own1         0.18    0.25    0.32    0.36    0.39    0.44    0.46    0.51    0.53    0.56
+  warm2        0.25    0.31    0.37    0.41    0.44    0.47    0.50    0.53    0.56    0.59
+  E2           0.17    0.21    0.25    0.30    0.34    0.39    0.42    0.46    0.48    0.52
+  short        0.15    0.18    0.22    0.28    0.30    0.36    0.44    0.47    0.48    0.51
+  self         0.37    0.37    0.38    0.42    0.42    0.51    0.55    0.56    0.57    0.58
+
+PER LAW (4k-256k)
+  law                  raw rawbest    own2    own1   warm2   short    self
+  climate_1           1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  climate_2           1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  climate_3           0.98    0.90    1.00    0.95    1.00    0.79    1.00
+  climate_4           1.00    1.00    1.00    0.95    1.00    0.95    1.00
+  climate_5           0.76    0.79    0.83    0.81    0.76    0.64    0.57
+  effect_1            0.07    0.07    0.07    0.07    0.07    0.00    0.00
+  effect_2            0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  effect_4            0.00    0.11    0.00    0.00    0.00    0.00    0.00
+  effect_5            0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  goodwin_1           1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  goodwin_2           1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  goodwin_3           0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  goodwin_4           1.00    0.96    1.00    1.00    1.00    0.93    1.00
+  hindmarsh_1         0.71    0.46    0.89    0.71    0.68    0.25    1.00
+  hindmarsh_2         0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  hindmarsh_3         0.04    0.07    0.32    0.18    0.00    0.04    0.25
+  hindmarsh_5         1.00    0.96    1.00    1.00    1.00    0.79    1.00
+  laser_1             1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  laser_2             0.50    0.50    0.50    0.45    0.50    0.45    0.50
+  laser_3             0.07    0.12    0.17    0.10    0.19    0.24    0.19
+  laser_4             0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  laser_5             0.95    1.00    0.95    0.98    0.98    0.60    1.00
+  michaelis_1         0.26    0.45    0.26    0.29    0.26    0.36    0.24
+  michaelis_2         0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  michaelis_3         0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  michaelis_4         0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  michaelis_5         0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  pendulum_1          1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  pendulum_2          1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  pendulum_3          1.00    1.00    0.96    0.96    0.96    0.89    1.00
+  pendulum_5          0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  repressilator_1     0.33    0.33    0.21    0.26    0.60    0.02    0.71
+  repressilator_2     0.02    0.00    0.00    0.02    0.36    0.00    0.60
+  repressilator_3     0.00    0.07    0.33    0.10    0.29    0.00    0.00
+  repressilator_4     0.55    0.76    0.88    0.64    0.71    0.48    0.71
+  repressilator_5     0.62    0.60    0.36    0.62    0.88    0.21    1.00
+  rosenzweig_1        0.14    0.00    0.07    0.14    0.86    0.21    1.00
+  rosenzweig_3        0.00    0.00    0.00    0.00    0.00    0.00    0.71
+  rosenzweig_4        0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  sir_1               1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  sir_2               0.18    0.00    0.07    0.14    0.14    0.04    0.11
+  sir_3               1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  sir_5               0.39    0.32    0.36    0.50    0.43    0.61    0.57
+  tunnel_1            0.93    0.95    1.00    0.95    1.00    0.83    1.00
+  tunnel_2            0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  tunnel_3            0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  tunnel_4            1.00    1.00    1.00    1.00    1.00    0.93    1.00
+  tunnel_5            0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+found but failing the wide check: {'own2': 3, 'short': 3, 'self': 3, 'E2': 5, 'own1': 1, 'rawbest': 3, 'warm2': 3, 'raw': 4} 
+microseconds per evaluation: {'own2': 16.5, 'short': 17.0, 'self': 17.8, 'E2': 16.7, 'own1': 17.1, 'rawbest': 17.5, 'warm2': 16.4, 'raw': 16.7} 
+self: solved by the solver alone 120/236

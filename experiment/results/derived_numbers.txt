@@ -1,0 +1,15 @@
+S1 cap 256000: saving per law, block median 5834, mean 15462; share of the 2 / 3 largest blocks 0.415 / 0.600
+S1 cap 1000000: saving per law, block median 6848, mean 36420; share of the 2 / 3 largest blocks 0.743 / 0.822
+S1 saving beyond variable finding 5932 [-2971, 14835]
+S1 success-rate metric: first positive at N=13 (-0.2 at N=12, +0.2 at N=13), positive at every N from there to 40: True
+S2 cap 256000: saving per law, block median 19460, mean 25058; share of the 2 / 3 largest blocks 0.262 / 0.364
+S2 cap 1000000: saving per law, block median 24385, mean 29904; share of the 2 / 3 largest blocks 0.285 / 0.370
+S2 saving beyond variable finding -511 [-8980, 7957]
+S2 success-rate metric: first positive at N=10 (-0.6 at N=9, +0.8 at N=10), positive at every N from there to 40: True
+central: share of the largest law 0.286
+chain: share of the largest law 0.866
+phase: share of the largest law 0.892
+S1: library accepted for 69 of 72 test laws; blocks with positive / negative saving 23 / 0
+S2: library accepted for 63 of 72 test laws; blocks with positive / negative saving 22 / 1
+U1: library accepted for 2 of 72 test laws; blocks with positive / negative saving 11 / 13
+U2: library accepted for 2 of 72 test laws; blocks with positive / negative saving 0 / 24

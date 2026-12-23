@@ -1,0 +1,171 @@
+40 laws, 240 instances, 2673 runs
+
+CONSTRUCTION per family: cost mean [min,max], splits with a variable, variables
+  duffing         184682 [2254,449263] 4/10 solved 1.6/2  {'(g+x)': 1, 'inv((inv(x)+x))': 1, '(g-v)': 1, 'sin(x)': 1}
+  rayleigh         68574 [850,250874] 6/10 solved 2.0/2  {'(v*(v*v))': 2, '(v*sq(v))': 1, '(v-x)': 1, '(v*sq((v+v)))': 1, '(v*v)': 1}
+  lotka           593081 [398887,786376] 0/10 solved 0.5/2  {}
+  bruss           527813 [105456,786376] 2/10 solved 0.8/2  {'(sq(X)*Y)': 2, 'sq(Y)': 1, 'sq(X)': 1, 'inv((sq(X)*Y))': 1}
+  selkov          466078 [528,786376] 2/10 solved 1.0/2  {'inv((y+1.0))': 1, '(y*x)': 1}
+  oregon          464650 [39633,834164] 1/10 solved 1.0/2  {'sq(x)': 1}
+  fhn               4684 [1393,16322] 10/10 solved 2.0/2  {'sq(v)': 4, '(v*sq(v))': 3, 'sq(w)': 3, '(sq(v)*v)': 2, 'sq(neg(v))': 1}
+  chua            134317 [1045,458760] 1/10 solved 1.8/2  {'sq(x)': 1}
+
+PRIMARY  (budgets 4k-256k)
+ Q1 frozen stage-4 variables on new families, their cost not charged
+  cross vs raw                      -11.8 [ -20.4,  -3.2] p=0.0156 families +/-/0 1/7/0 leave-one-out -13.5..-9.6 | laws: -11.8 [-17.1,-6.6] p=0.0000 2/23/15
+  cross vs rawbest                  -10.1 [ -17.6,  -2.7] p=0.0234 families +/-/0 1/7/0 leave-one-out -11.7..-7.8 | laws: -10.1 [-14.3,-6.2] p=0.0000 1/24/15
+  cross vs E2x                       +0.1 [  -3.2,  +3.4] p=0.9688 families +/-/0 6/2/0 leave-one-out -0.7..+1.3 | laws: +0.1 [-1.6,+1.7] p=0.9443 12/12/16
+    ['WORSE', 'WORSE', 'effect small (95% CI within +-5 points)']
+ Q2 frozen construction procedure, cost shared by 3 laws
+  own vs raw + cost/3                -4.7 [ -10.4,  +1.0] p=0.1094 families +/-/0 1/6/1 leave-one-out -5.8..-3.1 | laws: -4.7 [-9.3,-1.0] p=0.0311 4/12/24
+  own vs rawbest + cost/3            -4.3 [  -8.5,  -0.2] p=0.0391 families +/-/0 1/7/0 leave-one-out -5.2..-3.1 | laws: -4.3 [-8.2,-0.9] p=0.0268 4/14/22
+  own vs E2o + cost/3                -1.7 [  -9.5,  +6.1] p=0.5625 families +/-/0 1/5/2 leave-one-out -4.4..+0.3 | laws: -1.7 [-6.0,+2.3] p=0.4574 6/12/22
+  own vs warm                        -3.7 [  -8.1,  +0.8] p=0.1250 families +/-/0 2/5/1 leave-one-out -4.6..-2.6 | laws: -3.7 [-7.3,-0.6] p=0.0360 6/9/25
+  own vs short + cost/3              +6.2 [  -1.2, +13.6] p=0.0938 families +/-/0 6/1/1 leave-one-out +3.7..+7.8 | laws: +6.2 [+2.1,+10.8] p=0.0051 16/5/19
+  own vs screen + cost/3             -1.5 [ -11.1,  +8.0] p=0.7344 families +/-/0 4/3/1 leave-one-out -3.9..+0.6 | laws: -1.5 [-7.7,+3.9] p=0.6580 14/8/18
+    ['inconclusive', 'WORSE', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']
+ Q2 again with the cost shared by 12 laws (conditional reading)
+  own vs raw + cost/12               -2.0 [  -5.8,  +1.8] p=0.2656 families +/-/0 1/6/1 leave-one-out -2.8..-0.6 | laws: -2.0 [-5.2,+0.7] p=0.2230 5/10/25
+  own vs rawbest + cost/12           -1.0 [  -2.9,  +0.9] p=0.3125 families +/-/0 2/4/2 leave-one-out -1.6..-0.7 | laws: -1.0 [-3.3,+1.2] p=0.4173 5/9/26
+  own vs E2o + cost/12               +1.3 [  -4.5,  +7.2] p=0.8438 families +/-/0 2/4/2 leave-one-out -1.0..+2.4 | laws: +1.3 [-1.1,+4.3] p=0.3803 8/10/22
+  own vs warm                        -3.7 [  -8.1,  +0.8] p=0.1250 families +/-/0 2/5/1 leave-one-out -4.6..-2.6 | laws: -3.7 [-7.3,-0.6] p=0.0360 6/9/25
+  own vs short + cost/12             +8.5 [  +0.3, +16.7] p=0.0469 families +/-/0 6/1/1 leave-one-out +6.1..+10.2 | laws: +8.5 [+4.0,+13.6] p=0.0006 17/4/19
+  own vs screen + cost/12            +2.2 [  -5.9, +10.3] p=0.5469 families +/-/0 4/3/1 leave-one-out +0.3..+4.4 | laws: +2.2 [-3.0,+7.0] p=0.4292 18/6/16
+ DECISION (p = largest of the comparisons)
+  [PRIMARY: families, cost/3] Q1 p 1.0000 Holm 1.0000 not passed | Q2a p 1.0000 Holm 1.0000 not passed | Q2b (read only if Q2a passes) p 1.0000 not passed
+  [conditional: families, cost/12] Q1 p 1.0000 Holm 1.0000 not passed | Q2a p 1.0000 Holm 1.0000 not passed | Q2b (read only if Q2a passes) p 1.0000 not passed
+  [sensitivity: laws, cost/3] Q1 p 1.0000 Holm 1.0000 not passed | Q2a p 1.0000 Holm 1.0000 not passed | Q2b (read only if Q2a passes) p 1.0000 not passed
+  [sensitivity: laws, cost/12] Q1 p 1.0000 Holm 1.0000 not passed | Q2a p 1.0000 Holm 1.0000 not passed | Q2b (read only if Q2a passes) p 1.0000 not passed
+
+SECONDARY
+ Q1 against further controls
+  cross vs short                     -0.7 [  -4.4,  +3.0] p=0.7734 families +/-/0 4/4/0 leave-one-out -1.4..+0.6 | laws: -0.7 [-3.4,+1.7] p=0.6452 9/11/20
+  cross vs hand                     -32.7 [ -45.3, -20.0] p=0.0078 families +/-/0 0/8/0 leave-one-out -34.8..-28.4 | laws: -32.7 [-44.9,-20.8] p=0.0000 1/25/14
+  E2x vs raw                        -11.9 [ -19.0,  -4.7] p=0.0078 families +/-/0 0/8/0 leave-one-out -13.4..-9.7 | laws: -11.9 [-16.7,-7.3] p=0.0000 1/25/14
+ Q1 with the stage-4 library cost shared by 40 laws
+  cross vs rawbest + cost/40        -13.1 [ -21.7,  -4.5] p=0.0234 families +/-/0 1/7/0 leave-one-out -15.1..-10.7 | laws: -13.1 [-18.5,-8.1] p=0.0000 1/24/15
+ Q2, cost ignored
+  own vs raw (cost ignored)          -0.7 [  -3.3,  +1.8] p=0.6875 families +/-/0 2/3/3 leave-one-out -1.3..+0.2 | laws: -0.7 [-3.5,+1.8] p=0.6630 5/5/30
+  own vs rawbest (cost ignored)      +1.0 [  -1.1,  +3.0] p=0.3750 families +/-/0 3/3/2 leave-one-out +0.3..+1.3 | laws: +1.0 [-1.3,+3.3] p=0.4642 7/8/25
+  own vs E2o (cost ignored)          +2.7 [  -2.7,  +8.1] p=0.3125 families +/-/0 4/1/3 leave-one-out +0.5..+3.2 | laws: +2.7 [+0.5,+5.6] p=0.0324 10/5/25
+  own vs warm                        -3.7 [  -8.1,  +0.8] p=0.1250 families +/-/0 2/5/1 leave-one-out -4.6..-2.6 | laws: -3.7 [-7.3,-0.6] p=0.0360 6/9/25
+  own vs short (cost ignored)       +10.4 [  +1.9, +18.8] p=0.0312 families +/-/0 6/1/1 leave-one-out +8.0..+12.2 | laws: +10.4 [+5.3,+15.9] p=0.0001 19/4/17
+  own vs screen (cost ignored)       +7.2 [  +0.4, +14.0] p=0.0547 families +/-/0 7/1/0 leave-one-out +5.5..+8.8 | laws: +7.2 [+2.1,+12.5] p=0.0098 22/6/12
+ Q2, whole cost to one law
+  own vs rawbest + cost              -9.9 [ -15.8,  -4.1] p=0.0156 families +/-/0 1/7/0 leave-one-out -11.5..-8.4 | laws: -9.9 [-15.5,-4.9] p=0.0003 3/16/21
+  own vs hand-designed              -21.6 [ -33.2, -10.0] p=0.0156 families +/-/0 0/7/1 leave-one-out -24.7..-18.6 | laws: -21.6 [-33.8,-10.4] p=0.0008 4/14/22
+  own vs cross                      +11.1 [  +2.7, +19.5] p=0.0234 families +/-/0 7/1/0 leave-one-out +8.4..+12.8 | laws: +11.1 [+6.2,+16.4] p=0.0000 22/2/16
+  E2o vs raw                         -3.4 [  -7.9,  +1.1] p=0.0938 families +/-/0 1/5/2 leave-one-out -3.9..-1.7 | laws: -3.4 [-6.1,-1.0] p=0.0094 3/13/24
+  rawbest vs raw                     -1.7 [  -5.6,  +2.3] p=0.5000 families +/-/0 3/4/1 leave-one-out -2.2..-0.1 | laws: -1.7 [-4.6,+1.0] p=0.2852 9/9/22
+ low budgets included (0.5k-256k)
+  cross vs raw                      -11.6 [ -18.7,  -4.5] p=0.0078 families +/-/0 0/8/0 leave-one-out -13.0..-9.7 | laws: -11.6 [-15.8,-7.5] p=0.0000 2/29/9
+  cross vs rawbest                  -10.1 [ -17.0,  -3.2] p=0.0078 families +/-/0 0/8/0 leave-one-out -11.3..-7.6 | laws: -10.1 [-13.6,-6.7] p=0.0000 1/29/10
+  cross vs E2x                       +0.5 [  -2.6,  +3.6] p=0.7969 families +/-/0 4/4/0 leave-one-out -0.2..+1.5 | laws: +0.5 [-1.1,+2.2] p=0.5521 14/14/12
+  own vs raw + cost/3                -8.2 [ -15.7,  -0.7] p=0.0391 families +/-/0 1/7/0 leave-one-out -10.2..-6.4 | laws: -8.2 [-13.3,-3.7] p=0.0003 4/25/11
+  own vs rawbest + cost/3            -8.5 [ -14.2,  -2.7] p=0.0234 families +/-/0 1/7/0 leave-one-out -9.9..-7.2 | laws: -8.5 [-13.0,-4.4] p=0.0001 3/28/9
+  own vs E2o + cost/3                -5.2 [ -16.1,  +5.7] p=0.2891 families +/-/0 1/7/0 leave-one-out -9.2..-3.3 | laws: -5.2 [-10.7,+0.2] p=0.0672 6/22/12
+  own vs warm                        -4.8 [  -9.6,  -0.1] p=0.0469 families +/-/0 1/6/1 leave-one-out -5.8..-3.6 | laws: -4.8 [-8.3,-1.8] p=0.0036 9/18/13
+  own vs short + cost/3              +3.4 [  -7.8, +14.6] p=0.7500 families +/-/0 4/4/0 leave-one-out -1.1..+4.9 | laws: +3.4 [-1.1,+8.7] p=0.1914 13/16/11
+  own vs screen + cost/3             -4.0 [ -15.9,  +7.9] p=0.4453 families +/-/0 3/5/0 leave-one-out -7.9..-1.2 | laws: -4.0 [-10.2,+1.8] p=0.2190 12/15/13
+ without instances where a training law has the same terms as the test law
+  own vs raw + cost/3                -4.4 [ -10.4,  +1.5] p=0.1406 families +/-/0 1/6/1 leave-one-out -5.6..-2.8 | laws: -4.4 [-8.9,-0.7] p=0.0441 3/11/26
+  own vs rawbest + cost/3            -4.3 [  -8.5,  -0.0] p=0.0391 families +/-/0 1/7/0 leave-one-out -5.1..-3.0 | laws: -4.3 [-8.2,-0.8] p=0.0290 4/13/23
+  own vs E2o + cost/3                -1.4 [  -9.3,  +6.6] p=0.7188 families +/-/0 1/5/2 leave-one-out -4.1..+0.7 | laws: -1.4 [-5.6,+2.7] p=0.5518 5/11/24
+  own vs warm                        -1.6 [  -5.9,  +2.7] p=0.4844 families +/-/0 3/4/1 leave-one-out -2.6..-0.2 | laws: -1.6 [-4.6,+1.0] p=0.3162 8/7/25
+  own vs short + cost/3              +6.4 [  -1.4, +14.2] p=0.1094 families +/-/0 6/1/1 leave-one-out +3.8..+8.0 | laws: +6.4 [+2.4,+10.9] p=0.0030 15/5/20
+  own vs screen + cost/3             -0.4 [ -10.2,  +9.5] p=0.9375 families +/-/0 4/3/1 leave-one-out -2.9..+2.0 | laws: -0.4 [-6.5,+4.9] p=0.9303 14/8/18
+ only splits where a variable was built
+  own vs raw + cost/3                -2.6 [  -9.5,  +4.4] p=0.5625 families +/-/0 2/3/2 leave-one-out -3.8..-0.0 | laws: -3.4 [-10.5,+2.9] p=0.3942 4/5/19
+  own vs rawbest + cost/3            -5.1 [ -13.2,  +2.9] p=0.2500 families +/-/0 1/3/3 leave-one-out -6.2..-2.2 | laws: -5.7 [-11.7,-1.0] p=0.0620 1/6/21
+  own vs E2o + cost/3                +1.8 [  -5.3,  +9.0] p=0.6250 families +/-/0 3/1/3 leave-one-out -0.7..+3.7 | laws: +2.1 [-1.7,+6.4] p=0.3691 7/5/16
+  own vs warm                        -1.3 [  -6.4,  +3.8] p=0.7500 families +/-/0 1/2/4 leave-one-out -2.8..+0.0 | laws: -1.0 [-5.6,+4.2] p=0.7825 2/4/22
+  own vs short + cost/3              +4.3 [  -7.0, +15.7] p=0.4375 families +/-/0 4/1/2 leave-one-out +1.1..+7.8 | laws: +5.9 [-1.4,+13.3] p=0.1372 10/3/15
+  own vs screen + cost/3             -3.7 [ -17.7, +10.4] p=0.5000 families +/-/0 2/2/3 leave-one-out -6.7..-0.1 | laws: -2.9 [-12.3,+5.2] p=0.5520 6/6/16
+
+BY FAMILY (difference in points; own arms: cost/3)
+  family             x-raw  x-rawbest      x-E2x      o-raw  o-rawbest      o-E2o     o-warm    o-short   o-screen
+  duffing            -27.1      -14.3        0.2      -13.8       -3.3       -9.5      -11.4       11.9      -15.2
+  rayleigh            -9.0       -8.1        5.2       -7.1       -4.3       -1.7       -1.9        4.8        8.6
+  lotka               -7.1       -4.8        1.3      -15.7      -13.3      -15.7        2.4        3.8        3.8
+  bruss                0.5        1.0        1.7       -0.5       -0.5        0.0       -5.7       -4.8      -16.7
+  selkov              -1.0       -1.0        0.8        0.0       -1.0        0.0       -1.9        0.0        0.0
+  oregon             -13.8      -14.8       -2.1       -1.4      -10.0       -1.4        0.5        0.5        2.9
+  fhn                -26.2      -26.7       -8.3        2.9        1.4       16.8        0.0       23.8       14.8
+  chua               -10.5      -12.4        1.7       -1.9       -3.8       -2.1      -11.4        9.5      -10.5
+
+BY REACHABILITY (fixed before any search; law-level means, cost/3)
+  shared sub-expression exists   37 laws own-raw: -5.1 own-rawbest: -4.7 own-E2o: -1.8 own-short: +6.7 own-screen: -1.7 own-warm: -4.0
+  none exists                     3 laws own-raw: +0.0 own-rawbest: +0.0 own-E2o: +0.0 own-short: +0.0 own-screen: +0.8 own-warm: +0.0
+
+MEAN SUCCESS BY BUDGET (target-law budget only)
+  arm          0.5k      1k      2k      4k      8k     16k     32k     64k    128k    256k
+  raw          0.17    0.25    0.35    0.43    0.48    0.52    0.54    0.55    0.57    0.62
+  rawbest      0.15    0.25    0.35    0.42    0.45    0.48    0.51    0.54    0.58    0.62
+  cross        0.08    0.16    0.20    0.25    0.30    0.37    0.42    0.47    0.53    0.55
+  E2x          0.07    0.13    0.20    0.26    0.32    0.37    0.44    0.48    0.50    0.53
+  own          0.20    0.32    0.41    0.46    0.48    0.51    0.52    0.53    0.56    0.60
+  warm         0.28    0.39    0.48    0.51    0.54    0.55    0.55    0.56    0.59    0.62
+  E2o          0.13    0.23    0.32    0.39    0.43    0.47    0.50    0.53    0.56    0.61
+  short        0.10    0.16    0.22    0.28    0.33    0.40    0.44    0.46    0.49    0.54
+  screen       0.05    0.06    0.11    0.21    0.33    0.42    0.45    0.56    0.58    0.60
+  hand         0.33    0.55    0.68    0.72    0.72    0.73    0.75    0.75    0.76    0.76
+
+MEAN SUCCESS PER LAW (value, 4k-256k)
+  law                raw rawbest   cross     own    warm   short  screen    hand
+  bruss_1           1.00    1.00    0.95    1.00    1.00    1.00    0.90    1.00
+  bruss_2           0.02    0.00    0.00    0.00    0.26    0.02    0.00    1.00
+  bruss_3           0.00    0.00    0.10    0.00    0.02    0.00    0.31    0.50
+  bruss_4           0.00    0.00    0.00    0.00    0.00    0.12    0.00    0.00
+  bruss_5           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  chua_1            0.93    0.93    0.52    0.93    0.90    0.40    0.74    1.00
+  chua_2            1.00    1.00    1.00    1.00    1.00    1.00    0.69    1.00
+  chua_3            1.00    1.00    1.00    1.00    1.00    1.00    0.86    1.00
+  chua_4            0.12    0.21    0.05    0.17    0.38    0.02    0.43    1.00
+  chua_5            0.12    0.12    0.07    0.12    0.50    0.07    0.31    1.00
+  duffing_1         1.00    0.74    0.45    0.98    0.93    0.48    0.90    1.00
+  duffing_2         0.81    0.67    0.38    0.62    0.95    0.26    0.64    0.98
+  duffing_3         1.00    1.00    1.00    1.00    1.00    1.00    0.83    1.00
+  duffing_4         0.36    0.05    0.00    0.21    0.24    0.00    0.29    1.00
+  duffing_5         0.05    0.12    0.02    0.05    0.31    0.07    0.17    1.00
+  fhn_1             0.81    0.83    0.74    0.83    0.83    0.76    0.71    0.83
+  fhn_2             0.88    0.86    0.48    1.00    1.00    0.43    0.81    1.00
+  fhn_3             1.00    1.00    0.64    1.00    1.00    0.71    0.86    1.00
+  fhn_4             1.00    1.00    0.81    1.00    1.00    0.81    0.90    1.00
+  fhn_5             0.64    0.67    0.36    0.67    0.67    0.45    0.40    0.67
+  lotka_1           1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00
+  lotka_2           0.43    0.21    0.12    0.43    0.33    0.02    0.05    1.00
+  lotka_3           0.05    0.14    0.00    0.05    0.02    0.00    0.00    0.00
+  lotka_4           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  lotka_5           0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  oregon_1          1.00    1.00    0.83    1.00    1.00    0.98    0.64    1.00
+  oregon_2          1.00    0.93    0.50    1.00    1.00    0.86    0.43    1.00
+  oregon_3          0.00    0.10    0.00    0.00    0.00    0.00    0.00    1.00
+  oregon_4          0.02    0.05    0.00    0.02    0.00    0.00    0.00    0.00
+  oregon_5          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+  rayleigh_1        1.00    0.98    0.90    1.00    1.00    0.88    0.95    1.00
+  rayleigh_2        0.98    1.00    0.93    0.98    0.98    0.93    0.81    1.00
+  rayleigh_3        0.48    0.26    0.14    0.10    0.29    0.12    0.07    1.00
+  rayleigh_4        0.57    0.74    0.60    0.83    0.74    0.43    0.48    0.81
+  rayleigh_5        1.00    1.00    1.00    1.00    1.00    1.00    1.00    0.83
+  selkov_1          1.00    1.00    0.95    1.00    1.00    1.00    0.93    1.00
+  selkov_2          1.00    1.00    1.00    1.00    1.00    1.00    0.98    1.00
+  selkov_3          0.00    0.00    0.00    0.00    0.00    0.00    0.00    1.00
+  selkov_4          0.00    0.00    0.00    0.00    0.10    0.00    0.00    0.00
+  selkov_5          0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00
+
+BREAK-EVEN: laws needed before construction has paid for itself (evaluations capped at 256k per law)
+  all           cost 305484 vs raw: saves -3569/law -> inf laws; vs rawbest: saves -2456/law -> inf laws;
+  duffing       cost 184681 vs raw: saves -11861/law -> inf laws; vs rawbest: saves 14256/law -> 13.0 laws;
+  rayleigh      cost 68574 vs raw: saves -20691/law -> inf laws; vs rawbest: saves -13346/law -> inf laws;
+  lotka         cost 593081 vs raw: saves 0/law -> inf laws; vs rawbest: saves -4057/law -> inf laws;
+  bruss         cost 527812 vs raw: saves -2376/law -> inf laws; vs rawbest: saves 46/law -> 11566.4 laws;
+  selkov        cost 466077 vs raw: saves -15/law -> inf laws; vs rawbest: saves 17/law -> 28020.7 laws;
+  oregon        cost 464649 vs raw: saves 11/law -> 43834.9 laws; vs rawbest: saves -13298/law -> inf laws;
+  fhn           cost 4683 vs raw: saves 1821/law -> 2.6 laws; vs rawbest: saves 1368/law -> 3.4 laws;
+  chua          cost 134316 vs raw: saves 4559/law -> 29.5 laws; vs rawbest: saves -4636/law -> inf laws;
+
+CHECKS
+  found but failing the wide check: {'screen': 4, 'E2x': 4, 'E2o': 1, 'hand': 1, 'warm': 1, 'own': 0, 'rawbest': 1, 'raw': 1, 'short': 2, 'cross': 1}
+  microseconds per evaluation: {'screen': 15.8, 'E2x': 16.0, 'E2o': 15.6, 'hand': 15.9, 'warm': 15.7, 'own': 15.0, 'rawbest': 16.7, 'raw': 15.9, 'short': 15.7, 'cross': 16.1}
+  invalid / duplicate share: {'screen': (0.2, 0.18), 'E2x': (0.19, 0.23), 'E2o': (0.21, 0.2), 'hand': (0.17, 0.14), 'warm': (0.22, 0.21), 'own': (0.2, 0.17), 'rawbest': (0.19, 0.12), 'raw': (0.23, 0.2), 'short': (0.19, 0.19), 'cross': (0.2, 0.22)}
+  screen cost {'duffing': 16424, 'rayleigh': 2343, 'lotka': 18612, 'bruss': 25551, 'selkov': 19176, 'oregon': 64629, 'fhn': 1167, 'chua': 24592}

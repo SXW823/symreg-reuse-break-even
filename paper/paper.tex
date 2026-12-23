@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,caption,enumitem,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{placeins}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter\newcommand{\tablerows}[1]{\@@input #1.tex }\makeatother
+\newcommand{\Nstar}{N^{*}}
+\newcommand{\Cb}{C_{\mathrm b}}
+\newcommand{\Cd}{C_{\mathrm d}}
+\newcommand{\Cr}{C_{\mathrm r}}
+\hypersetup{pdftitle={When Does Reusing Constructed Variables Pay Off in Symbolic Regression? A Break-Even Analysis},pdfauthor={Shixiang Wang}}
+
+\title{When Does Reusing Constructed Variables Pay Off\\in Symbolic Regression? A Break-Even Analysis}
+\author{Shixiang Wang}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An algorithm can construct useful variables while solving a few laws and then reuse them on other laws. We ask how many laws must share such variables before the cost of constructing them is recovered. In an experiment whose plan, code and analysis were fixed before the test laws were drawn, reuse and per-law solving use the same solver, and the only difference is whether variables left by other laws are available. Failed constructions are charged. When laws share variables, reuse is cheaper in all 24 paired blocks, averaged over the two shared conditions (Holm-adjusted $p=2.4\times10^{-7}$). With at most 256,000 candidate evaluations per law, reuse breaks even after about 11.2 laws (95\% interval 6.2 to 24.5) when each law needs one shared variable and after about 15.5 laws (10.5 to 24.4) when each needs two. When laws do not share variables, we find no benefit. The break-even number is not a constant. With a limit of 1,000,000 evaluations, both shared conditions are undecided by our preset criterion for paying. Of three types of mechanical system, only central-force laws meet the criterion at 256,000 evaluations, by a narrow margin, and none does at 1,000,000. A re-analysis of about 5,600 earlier searches shows why the control matters: against a weak per-law solver reuse appears to pay, against a strong one it does not, and against ordinary search even variables that are not shared can appear to pay. A break-even number should therefore always be reported with its control, its budget limit and its cost metric. Our results come from one solver written for this study and from noise-free synthetic laws. They remain to be tested with other solvers and on real data.
+\end{abstract}
+
+\section{Introduction}
+
+Symbolic regression searches for equations that fit data \citep{pysr,aifeynman,sindy}. The search is easier in the right variables. The force between neighbours in a chain is a short expression in the difference of two positions, and a central force is a short expression in the distance from the centre. If several laws use the same intermediate variable, it is natural to construct it once and reuse it. Systems that accumulate concepts, motifs or subexpressions follow this idea \citep{lasr,ainewton,symmatika,mtgpbs}, as does library learning in program synthesis \citep{dreamcoder,stitch}.
+
+Construction is not free. It takes search effort, it can fail, and a library that does not fit a new law wastes effort on that law. A demonstration that search becomes faster once a library exists therefore leaves a practical question open: \emph{how many laws must share the library before the whole procedure is cheaper than solving each law on its own?}
+
+We measure this break-even number for variables that an algorithm constructs by itself in symbolic regression of dynamical laws. The answer depends strongly on what reuse is compared with. If the per-law control is a search that cannot construct variables, reuse gets credit for the ability to find variables, not for sharing them. If the control is a solver whose enumeration happens to start with the correct variables, reuse has nothing left to save. Our main experiment therefore uses \emph{the same solver on both sides}.
+
+\paragraph{Contributions.} Break-even analysis of learning is not new (Section~\ref{sec:related}). Our contributions are limited to three points:
+\begin{enumerate}
+\item a measurement of the break-even number of self-constructed variables in symbolic regression, with the same solver and budget on both sides and with all construction costs charged, including failures;
+\item a paired design that separates whether laws share variables from how many variables each law needs;
+\item evidence that the conclusion changes with the control, the budget limit and the metric, together with a full report of negative results.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Cost and benefit of learned knowledge.} \citet{minton1990} showed that learned control rules have a cost of use that can outweigh their benefit, which became known as the utility problem. The closest work to ours is the \emph{Learning Amortization} repository \citep{learningamortization}. It proposes a metric that counts all costs, gives a break-even formula, and demonstrates on toy program search that learning is recovered when tasks are compositional and not when they are unrelated. The formula we use is in essence the same. The \emph{library-tax} project \citep{librarytax} measures the extra search that a learned library imposes on program-synthesis tasks that do not use it. This is analogous to our finding that reuse can cost more when variables are not shared.
+
+\paragraph{Reuse in symbolic regression.} LaSR \citep{lasr} uses a language model to build a library of concepts during symbolic regression. Its ablations show faster convergence with the library, but the paper does not report a separate construction cost or a break-even analysis. SymMatika \citep{symmatika} feeds high-impact subexpressions back into the search and reports an ablation of this mechanism, again without a separate cost for the library. AI-Newton \citep{ainewton} builds concepts and laws progressively from many experiments. It reports the total running time of a discovery run, and its supplemental material compares it with PySR, Operon and SINDy variants on one system. We found no ablation without concepts, no separate cost for building them and no break-even analysis in the article or its supplement. Transfer learning in genetic programming passes subtrees from source to target problems \citep{oneill2017,muller2019}. MTGP-BS \citep{mtgpbs} extracts an archive of subexpressions after a multitask run. We had access only to its abstract and therefore do not discuss its cost accounting.
+
+Within the literature we searched, up to 23 December 2026, we found no break-even measurement for automatically constructed variables in symbolic regression. This does not show that none exists.
+
+\section{Break-even number}
+\label{sec:breakeven}
+
+Let $\Cb$ be the cost of building a library, $\Cd$ the mean cost of solving one new law without it, and $\Cr$ the mean cost of solving one new law with it. If $N$ laws share the library, the net saving per law is
+\begin{equation}
+S(N) = (\Cd - \Cr) - \frac{\Cb}{N},
+\qquad\text{so}\qquad
+\Nstar = \frac{\Cb}{\Cd-\Cr}\quad\text{if } \Cd>\Cr .
+\label{eq:nstar}
+\end{equation}
+If $\Cd\le\Cr$, reuse never breaks even. Here $N$ counts laws other than those used to build the library, so the training laws are treated purely as an expense.
+
+Sometimes the training laws are wanted in any case. If $m$ training laws are among the $N$ laws to be solved, both procedures pay $\Cb$, and reuse saves the fraction
+\begin{equation}
+\frac{(N-m)(\Cd-\Cr)}{\Cb+(N-m)\,\Cd}
+\label{eq:wanted}
+\end{equation}
+of the total cost. If $\Cd>\Cr$, this is positive from law $m+1$ onwards. We report both accountings. They answer different questions, and equation~\eqref{eq:nstar} is the stricter one.
+
+\paragraph{Cost.} The unit is one evaluation, that is, one candidate equation whose coefficients are fitted by least squares. The largest candidate equation has six columns (five terms and a constant), so a larger least-squares fit with $k$ columns, as used to find variables, is charged $k^2/36$ evaluations. In the equation search, duplicate and invalid equations are charged too. In variable finding, every least-squares fit is charged, including those of failed library trials. This is a proxy for computation, not running time. A law that is not recovered is charged the full budget limit. Costs are thus truncated, and all three quantities in equation~\eqref{eq:nstar} depend on that limit.
+
+\paragraph{A prediction.} The cost of solving a law splits into finding its variables and then searching for the equation in those variables. We expected reuse to save only the first part. This gives the prediction $\Nstar\approx\Cb/\Delta F$, where $\Delta F$ is the difference in variable-finding cost. We wrote it down before the experiment.
+
+\section{The same-solver experiment}
+\label{sec:methods}
+
+\subsection{Task and data}
+
+The task is to recover one component of the right-hand side of an ordinary differential equation from noise-free trajectories. Each law comes with six training and three validation trajectories. Fits use the weak form of the equation \citep{weaksindy}, so no derivatives are estimated numerically. Expressions are built from the raw variables, the constants 0.5, 1 and 2, the operators $+$, $-$, $\times$, and the functions $\exp$, $\sin$, $\cos$, square root, square, inverse and negation. A constructed variable is an expression in this same grammar. It gives the search a shorter starting point and does not enlarge the set of equations that can be expressed.
+
+A run succeeds only if it recovers \emph{the law itself}. The candidate must have a normalised mean squared error (NMSE) in the weak form below $10^{-16}$ on training and validation data and a relative error below 0.1\% on wider initial conditions. In addition, the true right-hand side must lie in the span of the recovered terms at points well outside the training range. The last test rejects accurate approximations. Among 1,144 accurate solutions it rejected one.
+
+\subsection{Solver}
+
+The solver, called S*, works in two steps and never sees the true law.
+
+\begin{enumerate}
+\item \textbf{Find variables.} S* enumerates combinations $z$ of the raw variables from short to long, first single combinations, then pairs. For each it fits the target by raw variables plus free smooth functions $g(z)$ or $r\,g(z)$, where $r$ is a raw variable and $g$ is a Chebyshev polynomial. It stops when the NMSE falls below $10^{-5}$ or when one candidate clearly stands out from the rest. This step may cost at most 150,000 evaluations.
+\item \textbf{Search for the equation.} An evolutionary search over sparse linear combinations of terms runs on the raw variables plus the variables found in step 1, provided that their fit reached an NMSE of at most 0.1.
+\end{enumerate}
+
+\emph{Per-law solving} is S* without a library. \emph{Reuse} is the same program with one additional step at the start: it first tries the variables in the library. They are accepted if they fit well enough or if they clearly beat ten random variable sets of the same kind. Otherwise S* continues from scratch, exactly as without a library. The cost of trying the library is charged to $\Cr$ whether or not it helps. Grammar, enumeration order, thresholds and random seeds are the same on both sides. S* was developed and tuned on separate development laws and was not changed after the plan was locked. Settings are listed in Appendix~\ref{app:solver}. As a further reference we run \emph{ordinary search}, the evolutionary search on raw variables alone, with settings tuned for that use.
+
+\subsection{Library}
+
+A library is the union of the variables that S* accepts in step 1 on three training laws. Acceptance uses only the fit to data. It does not require that the training law is eventually solved. $\Cb$ is the full cost of solving the three training laws with S*, with unsolved laws charged at the budget limit. If no variable is accepted, the library is empty and reuse equals per-law solving, but $\Cb$ is still charged. In this experiment every library contained at least one variable.
+
+\subsection{Laws}
+
+\paragraph{Factorial blocks.} The first generator crosses two factors: whether the laws of a family share their hidden variables, and whether each law needs one or two of them. All laws have four raw variables $a,b,c,d$ and the target
+\begin{equation}
+\dot a = -0.5\,a + k_1 r_1 f_1(z_1) + k_2 r_2 f_2(z_2),
+\label{eq:factorial}
+\end{equation}
+where $f_i\in\{\sin,\cos,\exp\}$, $r_i$ is 1 or a raw variable, and each hidden variable $z_i$ is a sum, difference or product of two raw variables. In the one-variable conditions $z_1=z_2$. A block contains one family per condition, and a family has three training and three test laws. Within a block, the four versions of a law have the same functions, multipliers and coefficients, so the conditions differ only in the hidden variables. There are 24 blocks and 288 test laws.
+
+\paragraph{Three system types.} The second generator draws laws of three kinds: a five-particle chain, where the force depends on differences of neighbouring positions; motion in a plane under a central force, where it depends on the distance from the centre; and three coupled phases, where the coupling depends on phase differences. The force functions are random expressions. Each type has 15 training laws, which form five libraries of three laws, and 12 test laws. The laws of a type share a variable by construction.
+
+Both generators reject unstable laws, laws with poles in the visited range and laws that the data do not identify. They never look at search results.
+
+\subsection{Design, tests and decision rule}
+
+Each run may use up to 1,000,000 evaluations. The main analysis truncates costs at 256,000. Limits of 64,000 and 1,000,000 are sensitivity analyses without tests. The experiment comprises 1,449 runs: 657 per-law, 468 reuse and 324 ordinary-search runs.
+
+There are two primary tests, both with the block as unit ($n=24$):
+\begin{enumerate}
+\item whether the saving per law, $\Cd-\Cr$, averaged over the two shared conditions, is zero;
+\item whether this saving is the same in the shared and the not-shared conditions.
+\end{enumerate}
+We use exact two-sided sign-flip tests with Holm correction at $\alpha=0.05$. The unit is the block for the factorial conditions and the test law for the three types. Intervals for savings are Student $t$ intervals. Intervals for $\Nstar$ are 95\% bootstrap intervals in which $\Cb$ and the saving are resampled together. Resamples without a positive saving count as $\Nstar=\infty$ and are not dropped. For the three system types the locked analysis resamples only the 12 test laws and holds $\Cb$ fixed at its mean over the five libraries. We therefore add a post-hoc interval that resamples libraries and test laws together.
+
+For each condition, reuse \emph{pays} if the upper limit of $\Nstar$ is at most 36. It \emph{does not pay} if the lower limit exceeds 36 or if the interval for the saving has no positive part. Otherwise the condition is \emph{undecided}. The value 36 is the number of laws that shared the construction cost in an earlier experiment. It is a convention, not a natural threshold, so we always give the full interval.
+
+As a second metric we use the success rate averaged over seven budgets from 4,000 to 256,000 evaluations, with the control given $\Cb/N$ additional evaluations.
+
+\subsection{Locking}
+
+Plan, solver, runner and analysis were locked with SHA-256 hashes on 23 December 2026 at 11:00 UTC, before the seed was drawn from the system's random source. The plan was not registered with a third party. There was one amendment. The generator crashed on a candidate law with a pole. We changed it to reject such candidates, as the written rules already required, before any law was solved and without changing the seed. The plan allowed one run, with no later change to the solver and no additional laws.
+
+\section{Results}
+
+\subsection{Reuse pays when laws share variables}
+
+Both primary tests passed. In the shared conditions reuse saves 20,300 evaluations per law on average (95\% interval 14,100 to 26,500). This is 28,200 more (20,500 to 36,000) than in the not-shared conditions. All 24 blocks agree in direction in both tests, and both Holm-adjusted $p$ values are $2.4\times10^{-7}$, the smallest value that 24 blocks can give after correction for two tests.
+
+\begin{table}[t]
+\centering\small
+\caption{Main result at a limit of 256,000 evaluations per law. Costs and savings are in thousands of evaluations; brackets are 95\% intervals. $\infty$ means that reuse does not break even.}
+\label{tab:main}
+\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrlrll@{}}
+\toprule
+Laws & $\Cb$ & Per-law & Reuse & Saving per law & \multicolumn{2}{l}{Break-even number $\Nstar$} & Verdict\\
+\midrule
+\tablerows{tables/main}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig1_same_solver.pdf}
+\caption{Net saving of reuse over the same solver without a library, equation~\eqref{eq:nstar}, at a limit of 256,000 evaluations per law. Reuse is cheaper above zero. Dots mark the break-even number and bands are 95\% bootstrap intervals. The vertical axis is cut at $-150{,}000$ evaluations.}
+\label{fig:main}
+\end{figure}
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} give the break-even numbers. With at most 256,000 evaluations per law, reuse breaks even after about 11.2 laws when each law needs one shared variable and after about 15.5 laws when each needs two. When variables are not shared, there is no measurable benefit with one variable, and reuse costs more with two: the interval for the saving lies below zero, and reuse was more expensive in all 24 blocks.
+
+The solver recognised useful and useless libraries well. It accepted library variables for 69 of 72 test laws with one shared variable, for 63 of 72 with two, and for only 2 of 72 in each not-shared condition. The number of laws recovered hardly differs between reuse and per-law solving (Table~\ref{tab:solved} in the appendix), so in the factorial conditions the saving comes mostly from faster solutions and not from additional ones.
+
+\subsection{The average hides large differences between blocks}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig2_block_savings.pdf}
+\caption{Saving per law in each of the 24 blocks at a limit of 256,000 evaluations. Each series is ordered separately. Dashed lines are the means.}
+\label{fig:blocks}
+\end{figure}
+
+Figure~\ref{fig:blocks} shows the saving of each block. With one shared variable, three of the 24 blocks supply about 60\% of the total saving. The median block saves 5,800 evaluations per law and the mean is 15,500. With two shared variables the saving is more even, with a median of 19,500 and a mean of 25,100. The break-even number therefore describes the average cost over many families. It does not say that every family breaks even at that point.
+
+\subsection{Only one of three system types meets the criterion}
+
+Among the system types, only central-force laws meet the criterion for paying, at 12.3 laws (7.1 to 34.6). When the five libraries are resampled together with the test laws, the interval is 6.8 to 35.2. The upper limit stays just below 36, but with so few libraries we regard this result as tentative. For chain and phase laws the interval for the saving includes zero. In some bootstrap resamples the mean saving is then close to zero or negative, so the upper limit of $\Nstar$ becomes very large (492 for chains) or infinite (phases). In both types a single law supplies almost 90\% of the total saving. Twelve test laws per type, most of them unsolved at this limit by either procedure, are too few for a conclusion.
+
+\subsection{The break-even number depends on limit, metric and accounting}
+
+\paragraph{Budget limit.} At a limit of 64,000 the shared conditions still pay, at 19.6 and 16.8 laws. At 1,000,000 they give 6.9 (2.3 to 37.1) and 26.9 laws (16.8 to 45.2), and both are undecided because the upper limits lie just above 36 (Table~\ref{tab:caps} in the appendix). The reasons differ. With one variable the point estimate falls, but two of the 24 blocks now supply about three quarters of the saving, and the interval becomes wide. With two variables, training laws that remain unsolved are charged the higher limit. $\Cb$ doubles from 387,000 to 804,000 evaluations while the saving per law rises only from 25,100 to 29,900, so the point estimate itself increases.
+
+\paragraph{Metric.} By the success rate averaged over the seven budgets, with $\Cb/N$ extra evaluations for the control, the point estimate first favours reuse at 13 laws with one shared variable and at 10 laws with two. These counts are specific to this set of budgets.
+
+\paragraph{Training laws that are wanted anyway.} Under equation~\eqref{eq:wanted}, reuse saves from the fourth law onwards. For a total of 12 laws it lowers the total cost by 18\% with one shared variable and by 16\% with two. For 36 laws the figures are 22\% and 19\%.
+
+\subsection{How well the prediction held}
+
+The prediction that reuse saves only the cost of finding variables gives $\Nstar=15.2$ with two shared variables, close to the measured 15.5. With one variable it gives 18.1, against a measured 11.2. The additional saving is about 5,900 evaluations per law ($-3{,}000$ to 14,800), which may be chance. In these conditions the results are consistent with variable finding as the main source of the saving, but they do not prove it. For the system types, where most laws hit the limit, the prediction was poor: 8.5 against 12.3 for central forces, 12.1 against 19.1 for chains, and no break-even against 9.1 for phases.
+
+\subsection{Ordinary search is a misleading control}
+
+Measured against ordinary search, reuse appears to break even almost at once, after 1.3 and 4.4 laws in the shared conditions. But it also appears to do so after 1.4 and 3.8 laws when variables are \emph{not} shared (Table~\ref{tab:solved}). The reason is that S* finds variables by itself and ordinary search does not. That advantage belongs to the solver, not to reuse.
+
+\section{Earlier experiments: how the control decides the answer}
+\label{sec:earlier}
+
+The same-solver experiment was motivated by three earlier experiments of ours, with about 5,600 noise-free searches. Each was locked before its searches, but their break-even numbers were computed after the results were known. They used a different procedure to construct variables. When it failed, reuse fell back to ordinary search and the cost was still charged. The break-even numbers of the second and third experiments count only runs that recovered the law itself. Those of the first count accurate predictions; in a later check on a wider range, none of its 1,024 recovered equations failed.
+
+\begin{itemize}
+\item \textbf{Three system types:} 36 generated laws of the chain, central-force and phase types. The per-law solver looked for one variable at a time, although most laws need two. It was \emph{weak} and solved 31\% of the runs within 256,000 evaluations.
+\item \textbf{Factorial:} the four conditions of Section~\ref{sec:methods} with other laws. The enumeration of the per-law solver covered all 18 possible hidden variables early. It was \emph{strong}.
+\item \textbf{Textbook models:} 48 laws from 11 textbook models that had not been used in development. The per-law solver was the one used inside the construction procedure. The locked criterion here was predictive accuracy, under which 20\% of the successes were accurate approximations and not the law itself. This is why the later experiments require the law itself.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Break-even numbers in the earlier experiments at a limit of 256,000 evaluations, with 95\% bootstrap intervals. ``None'' means that neither the point estimate nor the interval breaks even. ``None found'' means that the point estimate does not break even but the interval does not exclude it above the stated lower limit. These numbers were computed after the fact.}
+\label{tab:earlier}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Experiment & Against ordinary search & Against per-law solving\\
+\midrule
+Three system types & 10.8 [8.5, 14.5] & 9.5 [7.6, 12.4]\\
+Factorial: shared, 1 variable & 2.6 [2.0, 3.3] & none\\
+Factorial: shared, 2 variables & 19.2 [8.5, 149] & none found [237, $\infty$]\\
+Factorial: not shared, 1 variable & none found [257, $\infty$] & none\\
+Factorial: not shared, 2 variables & none found [58.5, $\infty$] & none\\
+Textbook models & 2.8 [1.1, 23.6] & none found [6.6, $\infty$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig3_earlier_experiments.pdf}
+\caption{Net saving per law in the earlier experiments against two controls. Dots mark break-even numbers and bands are 95\% bootstrap intervals. The vertical axis is cut at $-300{,}000$ evaluations.}
+\label{fig:earlier}
+\end{figure}
+
+Table~\ref{tab:earlier} and Figure~\ref{fig:earlier} show opposite answers to the same question. Against the weak per-law solver, reuse pays after about ten laws. Against the strong one we find no break-even, even when variables are shared. Neither result says what sharing itself is worth, which is why we ran the same-solver experiment.
+
+The budget limit matters here as well. Lowering it from 256,000 to 64,000 evaluations raises the break-even number against ordinary search from 10.8 to 49 for the three system types, and from 2.6 to 11 and from 19.2 to 89 for the shared factorial conditions. Unsolved laws are charged the limit, so a lower limit makes the control look cheaper.
+
+The factorial experiment also supports two statements about when reuse helps. First, sharing is a precondition. After construction costs, the advantage of constructed variables over ordinary search in mean success rate was 40.0 percentage points larger with shared than with not-shared variables (28.1 to 51.8). Second, harder laws are not automatically better candidates for reuse. When laws needed two variables, reuse saved more per law before costs, but the construction cost doubled and construction failed in 12 of 24 families. After costs, the comparison with per-law solving was 24.8 points \emph{worse} than with one variable ($p=0.0099$).
+
+\subsection{Negative results}
+
+We report the following results because leaving them out would give too favourable a picture.
+\begin{itemize}
+\item In a first round with 24 hand-picked laws of the three system types, constructed variables did not beat a warm start from solved equations ($-2.8$ points, $p=0.49$). They did so only in the second round reported above, after the construction procedure, the laws and the budget range had been changed. That round is an extended validation and not an independent replication.
+\item Variables constructed on the three system types and moved to eight new textbook models were 10 to 12 points worse than ordinary search and no better than random variables of similar complexity ($+0.1$ points).
+\item Neither round on textbook models passed its primary test. In the second, reuse beat tuned ordinary search by only 0.5 points ($p=0.82$). The break-even number of 2.8 against ordinary search in Table~\ref{tab:earlier} should be read with this in mind. In that round construction was cheap, about 16,000 evaluations per library, and reuse still did not beat per-law solving. Cheap construction does not guarantee useful variables.
+\end{itemize}
+
+\section{Discussion}
+
+\paragraph{When to reuse.} In our setting reuse is worthwhile when three conditions hold: the laws really share variables, those variables are expensive to find for each law, and there are roughly ten to thirty further laws to solve. If the training laws have to be solved anyway, the threshold is much lower. If sharing is uncertain, the not-shared conditions show the price of being wrong. It was small with one variable and about 12\% of the per-law cost with two, in addition to any cost of construction.
+
+\paragraph{How to report it.} Work that claims savings from a learned library should use the same solver without the library as a control, charge construction in full including failures, include a condition in which nothing is shared, and report the break-even number with its interval at more than one budget limit.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{One solver.} S* was written for this study and tuned on development laws. Another solver would give other break-even numbers, and we have not tested established packages.
+\item \textbf{Sharing was built in.} The laws were generated by program. The results do not show how often laws in real science share variables.
+\item \textbf{No noise and no real data.}
+\item \textbf{Few libraries for the system types.} There are only five libraries per type. The locked intervals leave out the variation between libraries, and the post-hoc intervals estimate it from five values. The earlier experiment on these types also had five libraries, and its intervals leave this variation out.
+\item \textbf{Simple, known variables.} The constructed variables are quantities such as differences and sums of squares. We measure search efficiency, not the discovery of new scientific concepts.
+\item \textbf{Cost in evaluations.} Running time was not a planned outcome. In the stored runs, recorded wall time per charged evaluation was similar for per-law solving and reuse (28 and 26 microseconds).
+\item \textbf{Our own lock.} The hashes and the amendment are in the repository, but the plan was not publicly registered in advance.
+\end{itemize}
+
+\section{Conclusion}
+
+With the same solver on both sides and at most 256,000 evaluations per law, reusing self-constructed variables paid for itself after about 11 laws when each law needed one shared variable and after about 16 when each needed two. Without sharing it did not pay. The number moves with the budget limit and, as far as our small samples show, with the type of system, and an unsuitable control can reverse the conclusion. The next steps are to repeat the comparison with established symbolic regression packages, with noise, and on collections of real laws where the degree of sharing is not known in advance.
+
+\section*{Data and code availability}
+Code, data, locked plan and analysis are available at \url{https://github.com/SXW823/symreg-reuse-break-even}. A second program that shares no code with the main analysis reproduced the main numbers, and 40 randomly chosen runs were repeated with identical results. Code is released under the MIT licence. This paper, the figures and the data are released under CC BY 4.0.
+
+\section*{Use of AI tools}
+The code, experiments, analysis and text of this paper were produced with the help of AI assistants, mainly Claude (Anthropic), under the author's direction. The textbook models of Section~\ref{sec:earlier} were proposed by a separate AI assistant, so that the construction procedure would be tested on models it had not been tuned on. AI assistants also gave comments on drafts. No AI system is an author. The author is responsible for the content.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Additional results of the same-solver experiment}
+Table~\ref{tab:caps} gives all break-even numbers against per-law solving at the three budget limits. Table~\ref{tab:solved} gives the share of test laws recovered and the comparison with ordinary search.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Reuse against per-law solving at three budget limits. $\Cb$ and savings are in thousands of evaluations; brackets are 95\% intervals. Only the limit of 256,000 was used for the primary tests.}
+\label{tab:caps}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrlrll@{}}
+\toprule
+Laws & Limit & $\Cb$ & Saving per law & \multicolumn{2}{l}{Break-even number $\Nstar$} & Verdict\\
+\midrule
+\tablerows{tables/caps}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Test laws recovered (\%) at two budget limits, and the break-even number of reuse against \emph{ordinary search} at a limit of 256,000. The last column illustrates a misleading control: the numbers are small even when no variables are shared.}
+\label{tab:solved}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+& \multicolumn{3}{c}{256,000 evaluations} & \multicolumn{3}{c}{1,000,000 evaluations} & \multicolumn{2}{l}{$\Nstar$ against}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Laws & Per-law & Reuse & Ordinary & Per-law & Reuse & Ordinary & \multicolumn{2}{l}{ordinary search}\\
+\midrule
+\tablerows{tables/solved}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Solver settings}
+\label{app:solver}
+These are the settings of the locked code (\texttt{experiment/sstar.py} and the search core it calls).
+
+\paragraph{Step 1, finding variables.}
+\begin{itemize}
+\item \emph{Candidates.} Distinct expressions of at most five nodes that contain at least two raw variables, or of at most three nodes when there are more than four raw variables. Expressions whose outermost operation is a function of one argument are skipped, because $g$ already covers them.
+\item \emph{Order.} Candidates of three nodes first: singles, then pairs, in the form $g(z)$; then both again in the form $g(z)$ plus $r\,g(z)$ for every raw variable $r$. Longer candidates follow as singles. Pairs join one of the five best singles of each pass to any candidate. When there are at most 20 candidates, all pairs are tried.
+\item \emph{Fit.} $g$ is a Chebyshev polynomial of degree 8, or of degree 14 in a second pass of the form $g(z)$. The fit measure is the larger of the training and validation NMSE.
+\item \emph{Stopping.} The step stops when this NMSE reaches $10^{-5}$. It also stops when the best candidate is at least half an order of magnitude better than the second best and has an NMSE of at most 0.01 (singles) or 0.1 (pairs), or when 150,000 evaluations are spent.
+\item \emph{Library test.} Library variables are tried as singles and pairs in the same way. If none reaches $10^{-5}$, the best set is still accepted if it meets the same threshold (0.01 for one variable, 0.1 for two) and is at least half an order of magnitude better than the best of ten random sets of the same size.
+\end{itemize}
+
+\paragraph{Step 2, searching for the equation.}
+\begin{itemize}
+\item \emph{Candidates.} Equations with one to five terms and a constant. Terms have at most 14 nodes. Coefficients are fitted by least squares on the training data.
+\item \emph{Evolution.} Population 300, tournament size 5, and replacement of the oldest member. New equations arise by adding, removing, replacing or mutating a term, or by taking a term from another member. The fitness is $\log_{10}$ of the training NMSE plus 0.03 per node, where each term counts one node extra.
+\item \emph{Restarts and stopping.} The population is redrawn after 5,000 evaluations without improvement. The search stops when training and validation NMSE are both below $10^{-16}$ or when the budget is spent. The budget is what step 1 left over.
+\item \emph{Ordinary search} uses tournament size 3 and a penalty of 0.01 per node, the best settings for raw variables in earlier tuning.
+\end{itemize}
+
+\section{Names used in the repository}
+The repository keeps the working names of the experiments. ``Three system types'' is stage 4 (round 1 with hand-picked laws, round 2 with generated laws), ``Textbook models'' is stage 5 (rounds 1 and 2), and ``S1'', ``S2'', ``U1'' and ``U2'' are the shared and not-shared conditions with one and two variables. Stages 1 to 3 addressed other questions (search over several representations, noise) and are not part of this study.
+
+\end{document}

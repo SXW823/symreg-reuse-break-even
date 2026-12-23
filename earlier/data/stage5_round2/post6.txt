@@ -1,0 +1,36 @@
+complete permutations [0, 1]
+
+A. without the 3 laws that have the same form as a round-1 law
+  own2 vs raw                      +0.2 [  -1.4,  +1.8] p=0.6719 families +/-/0 4/3/4 leave-one-out -0.3..+0.7 | laws +0.4 p=0.8171 7/9/29
+  own2 vs rawbest                  +0.4 [  -2.9,  +3.6] p=0.8945 families +/-/0 4/5/2 leave-one-out -0.9..+0.9 | laws +0.2 p=0.9209 9/8/28
+  own2 vs E2                       +3.7 [  +0.1,  +7.3] p=0.0312 families +/-/0 6/1/4 leave-one-out +2.4..+4.1 | laws +4.1 p=0.0032 15/6/24
+  own2 vs warm2                    -1.1 [  -6.4,  +4.3] p=0.6875 families +/-/0 2/3/6 leave-one-out -2.5..+0.9 | laws -1.4 p=0.4954 5/7/33
+  own2 vs short                    +5.0 [  -1.9, +12.0] p=0.1484 families +/-/0 8/2/1 leave-one-out +2.7..+6.4 | laws +5.7 p=0.0108 17/3/25
+  own2 vs self                     -7.8 [ -19.2,  +3.6] p=0.1641 families +/-/0 2/6/3 leave-one-out -9.1..-3.6 | laws -5.8 p=0.1000 5/10/30
+  primary p = 0.8945, second step p = 1.0000
+
+B. also without the 3 laws whose target equation is linear
+  own2 vs raw                      +0.3 [  -1.4,  +1.9] p=0.7188 families +/-/0 4/3/4 leave-one-out -0.2..+0.8 | laws +0.4 p=0.8167 7/9/26
+  own2 vs rawbest                  +0.4 [  -2.9,  +3.7] p=0.8867 families +/-/0 4/5/2 leave-one-out -0.9..+0.9 | laws +0.2 p=0.9216 9/8/25
+  own2 vs E2                       +3.9 [  +0.1,  +7.8] p=0.0312 families +/-/0 6/1/4 leave-one-out +2.7..+4.3 | laws +4.4 p=0.0033 15/6/21
+  own2 vs warm2                    -1.1 [  -6.4,  +4.3] p=0.6875 families +/-/0 2/3/6 leave-one-out -2.5..+0.9 | laws -1.5 p=0.4933 5/7/30
+  own2 vs short                    +5.3 [  -1.7, +12.3] p=0.1250 families +/-/0 8/2/1 leave-one-out +3.0..+6.7 | laws +6.1 p=0.0106 17/3/22
+  own2 vs self                     -7.7 [ -19.2,  +3.7] p=0.1719 families +/-/0 2/6/3 leave-one-out -9.2..-3.5 | laws -6.2 p=0.0993 5/10/27
+  primary p = 0.8867, second step p = 1.0000
+
+C. (chosen after the fact) only splits in which variables were built
+  own2 vs raw                      +0.3 [  -2.4,  +3.0] p=0.8281 families +/-/0 4/3/2 leave-one-out -0.6..+0.9 | laws +0.5 p=0.7846 7/7/25
+  own2 vs rawbest                  +2.5 [  -2.2,  +7.3] p=0.2422 families +/-/0 6/2/1 leave-one-out +0.6..+3.2 | laws +2.3 p=0.2436 10/4/25
+  own2 vs E2                       +5.8 [  +1.3, +10.2] p=0.0078 families +/-/0 8/0/1 leave-one-out +4.5..+6.5 | laws +6.1 p=0.0005 16/5/18
+  own2 vs warm2                    -3.6 [ -13.2,  +6.0] p=0.3750 families +/-/0 3/3/3 leave-one-out -5.9..-0.8 | laws -3.1 p=0.3373 6/6/27
+  own2 vs short                    +6.5 [  -3.2, +16.1] p=0.1641 families +/-/0 7/2/0 leave-one-out +3.4..+8.5 | laws +7.3 p=0.0080 16/2/21
+  own2 vs self                    -10.6 [ -28.1,  +6.8] p=0.2344 families +/-/0 2/5/2 leave-one-out -12.6..-3.9 | laws -8.8 p=0.0614 5/9/25
+  primary p = 0.8281, second step p = 1.0000
+
+D. description
+  instances 236; with own variables 163; self solved by the solver alone 120
+  cost of a solver-only success: median 204 max 15197
+  mean construction cost {'new': 16280, 'old': 328179} splits with a variable {'new': 68, 'old': 38} of 96
+  laws no arm solves within 256k: ['effect_2', 'effect_5', 'goodwin_3', 'hindmarsh_2', 'laser_4', 'michaelis_2', 'michaelis_3', 'michaelis_4', 'michaelis_5', 'pendulum_5', 'rosenzweig_4', 'tunnel_2', 'tunnel_3', 'tunnel_5']
+  laws only own2 solves: []
+  laws only self solves: ['rosenzweig_3']

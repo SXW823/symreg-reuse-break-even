@@ -1,0 +1,18 @@
+S2 families in which variables were built: 12
+  S2 with variables: own vs rawbest + C/3        +14.3 [  -9.0, +37.6] p=0.2158 blocks +/-/0 5/7/0
+  S2 with variables: own vs rawbest, cost ignored +29.0 [  +8.5, +49.4] p=0.0098 blocks +/-/0 11/1/0
+  S2 without variables: own vs rawbest, cost ignored  -0.8 [  -8.9,  +7.3] p=0.9219 blocks +/-/0 4/5/3
+  S2 with variables: own vs self + C/3           -29.0 [ -57.4,  -0.5] p=0.0547 blocks +/-/0 3/8/1
+  S2 with variables: own vs self, cost ignored   +17.1 [  -0.6, +34.8] p=0.0898 blocks +/-/0 6/3/3
+  S2 without variables: own vs self, cost ignored -10.7 [ -22.3,  +0.9] p=0.0879 blocks +/-/0 3/7/2
+  S2 with variables: own vs self + C/3           -29.0 [ -57.4,  -0.5] p=0.0547 blocks +/-/0 3/8/1
+  S2 with variables: own vs self + C/6            -8.7 [ -33.4, +16.0] p=0.4668 blocks +/-/0 4/7/1
+  S2 with variables: own vs self + C/12           +1.6 [ -20.4, +23.6] p=0.9072 blocks +/-/0 4/7/1
+  S2 with variables: own vs self + C/24          +10.7 [  -8.2, +29.6] p=0.2822 blocks +/-/0 5/6/1
+  S2 with variables: own vs self + C/48          +14.7 [  -3.7, +33.0] p=0.1152 blocks +/-/0 6/4/2
+  S2 with variables: own vs self + C/96          +16.3 [  -2.1, +34.7] p=0.0938 blocks +/-/0 6/3/3
+  S2 with variables: own vs self + C/None        +17.1 [  -0.6, +34.8] p=0.0898 blocks +/-/0 6/3/3
+S1 cost ignored, low to high budget: own minus self by budget {500: 1, 1000: -19, 2000: -75, 4000: -65, 8000: -54, 16000: -43, 32000: -29, 64000: -15, 128000: -7, 256000: -3}
+S2 cost ignored, low to high budget: own minus self by budget {500: 0, 1000: 1, 2000: 3, 4000: 7, 8000: 18, 16000: 22, 32000: 17, 64000: 7, 128000: -6, 256000: -43}
+  (own-rawbest) shared minus not shared, 1 variable(s), C/3 +61.7 [ +48.1, +75.3] p=0.0000 blocks +/-/0 24/0/0
+  (own-rawbest) shared minus not shared, 2 variable(s), C/3 +18.3 [  -0.8, +37.3] p=0.0623 blocks +/-/0 13/8/3

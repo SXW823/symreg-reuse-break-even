@@ -1,0 +1,382 @@
+{
+"law": {
+"duffing_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"duffing_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"duffing_3": {
+"E": false,
+"S": false,
+"linear": false
+},
+"duffing_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"duffing_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"rayleigh_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"rayleigh_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"rayleigh_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"rayleigh_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"rayleigh_5": {
+"E": false,
+"S": false,
+"linear": false
+},
+"lotka_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"lotka_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"lotka_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"lotka_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"lotka_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"bruss_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"bruss_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"bruss_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"bruss_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"bruss_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"selkov_1": {
+"E": true,
+"S": true,
+"linear": false
+},
+"selkov_2": {
+"E": true,
+"S": false,
+"linear": false
+},
+"selkov_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"selkov_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"selkov_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"oregon_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"oregon_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"oregon_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"oregon_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"oregon_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"fhn_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"fhn_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"fhn_3": {
+"E": false,
+"S": true,
+"linear": false
+},
+"fhn_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"fhn_5": {
+"E": false,
+"S": true,
+"linear": false
+},
+"chua_1": {
+"E": false,
+"S": true,
+"linear": false
+},
+"chua_2": {
+"E": false,
+"S": true,
+"linear": false
+},
+"chua_3": {
+"E": false,
+"S": false,
+"linear": false
+},
+"chua_4": {
+"E": false,
+"S": true,
+"linear": false
+},
+"chua_5": {
+"E": false,
+"S": true,
+"linear": false
+}
+},
+"fam": {
+"duffing": {
+"E": {},
+"nE": 0,
+"S": {
+"(x*sq(x))": [
+"duffing_1",
+"duffing_2"
+],
+"sq(x)": [
+"duffing_1",
+"duffing_2",
+"duffing_4",
+"duffing_5"
+],
+"(x*inv((1.0+sq(x))))": [
+"duffing_4",
+"duffing_5"
+],
+"inv((1.0+sq(x)))": [
+"duffing_4",
+"duffing_5"
+]
+}
+},
+"rayleigh": {
+"E": {},
+"nE": 0,
+"S": {
+"(v*sq(v))": [
+"rayleigh_1",
+"rayleigh_2",
+"rayleigh_4"
+],
+"sq(v)": [
+"rayleigh_1",
+"rayleigh_2",
+"rayleigh_3",
+"rayleigh_4"
+]
+}
+},
+"lotka": {
+"E": {},
+"nE": 0,
+"S": {
+"(N*P)": [
+"lotka_1",
+"lotka_2",
+"lotka_3",
+"lotka_4",
+"lotka_5"
+]
+}
+},
+"bruss": {
+"E": {},
+"nE": 0,
+"S": {
+"(sq(X)*Y)": [
+"bruss_1",
+"bruss_2",
+"bruss_3",
+"bruss_4",
+"bruss_5"
+],
+"sq(X)": [
+"bruss_1",
+"bruss_2",
+"bruss_3",
+"bruss_4",
+"bruss_5"
+]
+}
+},
+"selkov": {
+"E": {
+"(x*y)": [
+"selkov_1",
+"selkov_2"
+],
+"sq((x*y))": [
+"selkov_1",
+"selkov_2"
+],
+"(y-(x*y))": [
+"selkov_1",
+"selkov_2"
+],
+"((x*y)+y)": [
+"selkov_1",
+"selkov_2"
+],
+"inv((x*y))": [
+"selkov_1",
+"selkov_2"
+],
+"(x-inv(y))": [
+"selkov_1",
+"selkov_2"
+]
+},
+"nE": 12,
+"S": {
+"(sq(x)*y)": [
+"selkov_1",
+"selkov_3",
+"selkov_4",
+"selkov_5"
+],
+"sq(x)": [
+"selkov_1",
+"selkov_3",
+"selkov_4",
+"selkov_5"
+]
+}
+},
+"oregon": {
+"E": {},
+"nE": 0,
+"S": {
+"(x*y)": [
+"oregon_1",
+"oregon_3",
+"oregon_4",
+"oregon_5"
+],
+"sq(x)": [
+"oregon_1",
+"oregon_2",
+"oregon_3",
+"oregon_4",
+"oregon_5"
+]
+}
+},
+"fhn": {
+"E": {},
+"nE": 0,
+"S": {
+"(v*sq(v))": [
+"fhn_1",
+"fhn_2",
+"fhn_3",
+"fhn_4",
+"fhn_5"
+],
+"sq(v)": [
+"fhn_1",
+"fhn_2",
+"fhn_3",
+"fhn_4",
+"fhn_5"
+]
+}
+},
+"chua": {
+"E": {},
+"nE": 0,
+"S": {
+"sq(x)": [
+"chua_1",
+"chua_2",
+"chua_4",
+"chua_5"
+],
+"(x*inv((1.0+sq(x))))": [
+"chua_4",
+"chua_5"
+],
+"inv((1.0+sq(x)))": [
+"chua_4",
+"chua_5"
+]
+}
+}
+}
+}
